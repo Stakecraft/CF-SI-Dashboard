@@ -120,9 +120,9 @@ module.exports = async (req, res) => {
       body: JSON.stringify({
         model: MODEL,
         messages: buildPrompt(question, orgs),
-        temperature: 0.5,
+        temperature: 0.2,
         max_tokens: 4096,
-        reasoning_effort: "medium",
+        reasoning_effort: "low",
       }),
     });
     const data = await groqRes.json();
