@@ -1,485 +1,401 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="color-scheme" content="dark">
-  <title>Canton Foundation</title>
-  <link rel="icon" type="image/svg+xml" href="/Canton1.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>Canton Partners | Canton Foundation</title>
+<link rel="icon" type="image/svg+xml" href="/canton.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --yellow: #F3FF97;
-  --black: #030206;
-  --white: #FFFFFC;
-  --lilac: #D5A5E3;
-  --purple: #875CFF;
-  --taupe: #A89F91;
-  --glass: rgba(255, 255, 252, 0.035);
-  --glass-strong: rgba(255, 255, 252, 0.06);
-  --glass-edge: rgba(255, 255, 252, 0.09);
-  --line: rgba(255, 255, 252, 0.08);
-  --line-strong: rgba(255, 255, 252, 0.22);
-  --blur: blur(22px) saturate(140%);
-  --font: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  --logo-h: 80px;
-  --nav-logo-h: 44px;
-  --logo-clear: 48px;
-  --max: 1360px;
-  --gutter: 40px;
-  --r-panel: 18px;
-  --r-ctl: 10px;
-  color-scheme: dark;
+  --yellow: #F3FF97; --black: #030206; --white: #FFFFFC; --lilac: #D5A5E3; --purple: #875CFF; --taupe: #A89F91;
+  --bg: #FFFFFC; --surface: #f4f3f0;
+  --border: rgba(3,2,6,0.12); --border-md: rgba(3,2,6,0.2);
+  --text: #030206; --muted: #5a5860; --hint: #9a97a0;
+  --glass-bg: rgba(255,255,252,0.65); --glass-border: rgba(3,2,6,0.1);
+  --glass-dark: #030206; --glass-dark-border: rgba(135,92,255,0.2);
+  --header-h: 56px;
 }
-*, *::before, *::after { box-sizing: border-box; }
-html { background: var(--black); scroll-padding-top: env(safe-area-inset-top, 0px); }
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--white);
-  font-family: var(--font);
-  font-size: 15px;
-  line-height: 1.2;
-  -webkit-font-smoothing: antialiased;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: transparent;
-  position: relative;
-  overflow-x: hidden;
-} body::before {
-  content: "";
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(60vw 46vh at 62% 30%, rgba(135, 92, 255, 0.26), rgba(135, 92, 255, 0) 70%),
-    radial-gradient(42vw 40vh at 8% 92%, rgba(213, 165, 227, 0.12), rgba(213, 165, 227, 0) 70%),
-    radial-gradient(36vw 30vh at 96% 96%, rgba(168, 159, 145, 0.10), rgba(168, 159, 145, 0) 70%),
-    linear-gradient(180deg, var(--black) 0%, var(--black) 100%);
-}
-h1, h2, h3, h4 { margin: 0; line-height: 1; font-weight: 500; }
-p { margin: 0; }
-a { color: inherit; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; background: var(--bg); }
+body { font-family: 'IBM Plex Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
 [hidden] { display: none !important; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: -9999px; top: 8px; background: var(--white); color: var(--black); padding: 10px 14px; z-index: 50; }
-.skip:focus { left: 8px; }
-.glass {
-  background: var(--glass);
-  border: 1px solid var(--glass-edge);
-  border-radius: var(--r-panel);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 252, 0.05);
-}
-.link {
-  background: none; border: 0; padding: 0; cursor: pointer;
-  color: var(--white);
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.link:hover { text-decoration-color: var(--white); }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  height: 44px; padding: 0 20px;
-  border: 1px solid var(--line-strong); border-radius: var(--r-ctl);
-  background: var(--glass); color: var(--white);
-  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-  font-size: 15px; font-weight: 500; text-decoration: none; cursor: pointer;
-}
-.btn:hover { border-color: rgba(255, 255, 252, 0.5); background: var(--glass-strong); }
-.btn--primary { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
-.btn--primary:hover { background: var(--yellow); border-color: var(--yellow); filter: brightness(0.93); }
-.nav {
-  position: sticky; top: 0; z-index: 15;
-  background: rgba(3, 2, 6, 0.72);
-  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-  border-bottom: 1px solid var(--line);
-}
-.nav__inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.nav__brand { display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--white); min-width: 0; }
-.logo { height: var(--nav-logo-h); width: auto; display: block; }
-.nav__product { font-size: 15px; font-weight: 500; padding-left: 16px; border-left: 1px solid var(--line-strong); line-height: 1; }
-.nav__product:first-child { border-left: 0; padding-left: 0; }
-.nav__links { display: flex; align-items: center; gap: 10px; }
-.nav__links .nav__link { margin-right: 18px; }
-.demo-flag { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--white); padding: 3px 8px; border: 1px solid var(--line-strong); border-radius: 999px; }
-.demos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.demos li { font-size: 14px; padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 252, 0.06); border: 1px solid var(--glass-edge); }
-.d-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
-.nav__link { background: none; border: 0; padding: 0; cursor: pointer; font-size: 14px; color: var(--taupe); }
-.nav__link:hover { color: var(--white); }
-.btn--sm { height: 38px; padding: 0 16px; font-size: 14px; }
-.mast { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-.mast__title { padding: 72px 0 44px; border-bottom: 1px solid var(--line); }
-.mast h1 { font-size: clamp(36px, 4.6vw, 60px); font-weight: 700; letter-spacing: 0; }
-.lede { margin-top: 18px; font-size: 18px; line-height: 1.35; color: var(--taupe); max-width: 70ch; }
-.page { max-width: var(--max); margin: 0 auto; padding: 28px var(--gutter) 80px; display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: 24px; align-items: start; }
-.side__inner { position: sticky; top: 20px; display: grid; gap: 24px; padding: 22px 20px; }
-.search { position: relative; }
-.search input {
-  width: 100%; height: 42px;
-  background: rgba(3, 2, 6, 0.5); color: var(--white);
-  border: 1px solid var(--line); border-radius: var(--r-ctl);
-  padding: 0 12px 0 36px; font: inherit; font-size: 15px;
-}
-.search input::placeholder { color: var(--taupe); }
-.search input:focus { outline: none; border-color: var(--line-strong); }
-.search svg { position: absolute; left: 12px; top: 13px; width: 16px; height: 16px; stroke: var(--taupe); fill: none; stroke-width: 1.5; }
-.group { border: 0; margin: 0; padding: 0; min-width: 0; }
-.group legend { padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--white); }
-.opt { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 10px; padding: 6px 8px; margin: 0 -8px; border-radius: 8px; cursor: pointer; font-size: 14px; color: var(--taupe); }
-.opt:hover { color: var(--white); background: rgba(255, 255, 252, 0.04); }
-.opt input {
-  appearance: none; -webkit-appearance: none; margin: 0;
-  width: 14px; height: 14px; border: 1px solid var(--line-strong); border-radius: 4px; background: transparent; cursor: pointer;
-}
-.opt input[type=radio] { border-radius: 50%; }
-.opt input:checked { background: var(--white); border-color: var(--white); box-shadow: inset 0 0 0 3px var(--black); }
-.opt input:checked ~ span { color: var(--white); }
-.opt .n { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--taupe); }
-.side__foot { display: grid; gap: 12px; justify-items: start; border-top: 1px solid var(--line); padding-top: 18px; font-size: 14px; }
-.filters-toggle { display: none; }
-.main { min-width: 0; padding: 8px 8px 4px; }
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 10px 12px 14px; }
-.views { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(3, 2, 6, 0.45); border: 1px solid var(--line); }
-.views button {
-  background: none; border: 0; cursor: pointer;
-  padding: 8px 14px; border-radius: 999px;
-  color: var(--taupe); font-size: 14px;
-}
-.views button:hover { color: var(--white); }
-.views button[aria-pressed="true"] { color: var(--white); background: rgba(255, 255, 252, 0.10); }
-.views .n { margin-left: 8px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--taupe); }
-.meta { display: flex; align-items: baseline; gap: 20px; font-size: 14px; color: var(--taupe); }
 
-.cols, .row { display: grid; grid-template-columns: minmax(180px, 1.15fr) minmax(170px, 1fr) minmax(320px, 1.55fr); gap: 32px; align-items: center; }
-.cols { padding: 12px 20px; font-size: 12.5px; color: var(--taupe); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.cols .stations { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+/* Header (Dev Hub .site-header) */
+.site-header { position: sticky; top: 0; z-index: 100; height: var(--header-h); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: rgba(3,2,6,0.88); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(135,92,255,0.15); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-size: 15px; font-weight: 500; letter-spacing: -0.01em; }
+.brand img { height: 24px; width: auto; display: block; }
+.brand span { padding-left: 10px; border-left: 1px solid rgba(255,255,252,0.18); }
+.brand img[hidden] + span, .brand span:first-child { padding-left: 0; border-left: 0; }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+.header-btn { font-size: 12px; font-weight: 400; padding: 6px 14px; border-radius: 100px; white-space: nowrap; transition: all 0.15s; background: transparent; }
+.header-btn.outline { border: 1px solid rgba(255,255,252,0.18); color: rgba(255,255,252,0.75); }
+.header-btn.outline:hover { border-color: rgba(255,255,252,0.45); color: var(--white); }
+.header-btn.filled { border: 1px solid var(--yellow); background: var(--yellow); color: var(--black); font-weight: 500; }
+.header-btn.filled:hover { background: #e8f080; }
+.header-btn.ghost { border: 1px solid rgba(255,255,252,0.1); color: rgba(255,255,252,0.5); font-size: 11px; }
+.header-btn.ghost:hover { border-color: rgba(255,255,252,0.25); color: rgba(255,255,252,0.75); }
 
-.list { list-style: none; margin: 0; padding: 0; }
-.list li + li { border-top: 1px solid var(--line); }
-.row {
-  width: 100%; text-align: left; cursor: pointer;
-  background: none; border: 0; border-radius: 12px;
-  padding: 20px;
-}
-.row:hover { background: rgba(255, 255, 252, 0.04); }
-.org__name { display: block; font-size: 17px; font-weight: 500; color: var(--white); }
-.org__meta { display: block; margin-top: 6px; font-size: 13px; color: var(--taupe); }
-.cats { display: grid; gap: 6px; font-size: 14px; color: var(--white); }
-.cat { display: flex; align-items: center; gap: 10px; }
-.cat::before { content: ""; width: 8px; height: 8px; flex: none; border-radius: 2px; background: var(--c); }
-.cat--Institutional { --c: var(--purple); }
-.cat--DeFi { --c: var(--lilac); }
-.cat--Infra { --c: var(--taupe); }
-.cat--Edu { --c: transparent; }
-.cat--Edu::before { box-shadow: inset 0 0 0 1px var(--white); }
-.cat--none { color: var(--taupe); }
-.cat--none::before { display: none; }
-.rail { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); min-height: 38px; }
-.rail::before, .rail::after { content: ""; position: absolute; top: 6px; height: 1px; left: calc(100% / 6); }
-.rail::before { right: calc(100% / 6); background: var(--line-strong); }
-.rail::after { width: calc(var(--reach, 0) * 100% / 3); background: linear-gradient(90deg, rgba(255, 255, 252, 0.45), var(--white)); }
-.st { position: relative; display: grid; justify-items: center; align-content: start; gap: 8px; z-index: 1; }
-.st i { width: 13px; height: 13px; display: block; border-radius: 50%; background: var(--black); box-shadow: inset 0 0 0 1px var(--line-strong); }
-.st.on i { background: var(--white); box-shadow: 0 0 0 4px rgba(255, 255, 252, 0.08); }
-.st.live i { background: var(--yellow); box-shadow: 0 0 0 4px rgba(243, 255, 151, 0.12), 0 0 14px rgba(243, 255, 151, 0.35); }
-.st b { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--white); min-height: 13px; line-height: 1; }
-.st.live b { color: var(--yellow); }
-.st em { display: none; font-style: normal; font-size: 11px; color: var(--taupe); }
-.empty { padding: 48px 20px; color: var(--taupe); font-size: 16px; }
-.foot { max-width: var(--max); margin: 0 auto; padding: 8px var(--gutter) 56px; color: var(--taupe); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
-.scrim { position: fixed; inset: 0; background: rgba(3, 2, 6, 0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); z-index: 20; }
-.drawer {
-  position: fixed; top: 12px; right: 12px; bottom: 12px; z-index: 30;
-  width: min(640px, calc(100% - 24px)); overflow-y: auto;
-  background:
-    radial-gradient(420px 260px at 100% 0%, rgba(135, 92, 255, 0.16), rgba(135, 92, 255, 0) 70%),
-    rgba(3, 2, 6, 0.78);
-  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-  border: 1px solid var(--glass-edge); border-radius: var(--r-panel);
-  padding: 32px 40px 44px;
-}
-.drawer__close { position: absolute; top: 24px; right: 24px; height: 38px; }
-.d-kicker { font-size: 13px; color: var(--taupe); padding-right: 90px; }
-.d-title { font-size: 40px; font-weight: 500; margin-top: 14px; padding-right: 90px; }
-.d-status { margin-top: 14px; color: var(--taupe); font-size: 15px; line-height: 1.35; }
-.d-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 28px 0 0; overflow: hidden; }
-.d-facts div { padding: 16px 18px; border-left: 1px solid var(--line); }
-.d-facts div:first-child { border-left: 0; }
-.d-facts dt { font-size: 12px; color: var(--taupe); }
-.d-facts dd { margin: 8px 0 0; font-size: 15px; font-weight: 500; }
-.d-rail { margin-top: 28px; padding: 20px 8px 14px; }
-.d-rail .st em { display: block; }
-.d-sec { margin-top: 34px; }
-.d-sec h3 { font-size: 13px; font-weight: 600; color: var(--taupe); margin-bottom: 14px; }
-.d-sec p { font-size: 15px; line-height: 1.4; max-width: 62ch; }
-.d-sec p + p { margin-top: 8px; }
-.d-sec .soft { color: var(--taupe); }
-.proj-list { list-style: none; margin: 0; padding: 0; }
-.proj-list li { display: grid; grid-template-columns: 104px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); }
-.proj-list li:last-child { border-bottom: 1px solid var(--line); }
-.proj-stage { font-size: 13px; color: var(--taupe); padding-top: 2px; }
-.proj-stage.live { color: var(--yellow); }
-.proj-name { font-size: 15px; font-weight: 500; }
-.proj-more { margin-top: 6px; font-size: 14px; color: var(--taupe); line-height: 1.35; }
-.check { margin-top: 8px; font-size: 13px; color: var(--lilac); line-height: 1.35; }
-.sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.sources a { font-size: 14px; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
-.sources a:hover { text-decoration-color: var(--white); }
-dialog {
-  color: var(--white);
-  background:
-    radial-gradient(520px 300px at 0% 0%, rgba(135, 92, 255, 0.14), rgba(135, 92, 255, 0) 70%),
-    rgba(3, 2, 6, 0.82);
-  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-  border: 1px solid var(--glass-edge); border-radius: var(--r-panel); padding: 0;
-}
-dialog::backdrop { background: rgba(3, 2, 6, 0.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.legend { width: min(620px, calc(100% - 24px)); padding: 36px 40px 32px; }
-.legend h2 { font-size: 28px; font-weight: 500; margin-bottom: 8px; }
-.legend h3 { font-size: 13px; font-weight: 600; color: var(--taupe); margin: 28px 0 12px; }
-.legend dl { display: grid; grid-template-columns: 120px 1fr; gap: 10px 20px; margin: 0; }
-.legend dt { font-size: 14px; font-weight: 500; }
-.legend dd { margin: 0; font-size: 14px; color: var(--taupe); line-height: 1.35; }
-.legend p { font-size: 14px; color: var(--taupe); line-height: 1.35; }
-.legend form { margin-top: 28px; }
-.add { width: min(760px, calc(100% - 24px)); max-height: calc(100% - 24px); }
-.add__head { position: sticky; top: 0; z-index: 2; background: rgba(3, 2, 6, 0.88); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border-bottom: 1px solid var(--line); padding: 28px 36px 20px; display: flex; justify-content: space-between; gap: 24px; align-items: start; }
-.add__head h2 { font-size: 28px; font-weight: 500; }
-.add__head p { margin-top: 10px; font-size: 14px; color: var(--taupe); line-height: 1.35; max-width: 56ch; }
-.add__body { padding: 4px 36px 32px; }
-.add fieldset { border: 0; margin: 28px 0 0; padding: 0; min-width: 0; }
-.add legend { font-size: 13px; font-weight: 600; color: var(--taupe); margin-bottom: 14px; padding: 0; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
-.f { display: grid; gap: 8px; align-content: start; }
+/* Hero (Dev Hub .ai-view / .ai-hero) */
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 1.5rem; }
+.hero { max-width: 880px; margin: 0 auto; padding: 3.5rem 0 2.5rem; }
+.hero-head { text-align: center; padding-bottom: 2rem; }
+.eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--purple); margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.eyebrow::before, .eyebrow::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: linear-gradient(to right, transparent, rgba(135,92,255,0.3)); }
+.eyebrow::after { background: linear-gradient(to left, transparent, rgba(135,92,255,0.3)); }
+.hero h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 300; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 0.6rem; }
+.hero h1 em { font-style: normal; color: var(--purple); }
+.hero-head p { font-size: 14px; font-weight: 300; color: var(--muted); max-width: 520px; margin: 0 auto; line-height: 1.6; }
+
+/* Dark search panel (Dev Hub .ai-panel) */
+.panel { position: relative; overflow: hidden; background: var(--glass-dark); border: 1px solid var(--glass-dark-border); border-radius: 16px; padding: 1.75rem; box-shadow: 0 8px 32px rgba(3,2,6,0.12), inset 0 1px 0 rgba(255,255,252,0.06); }
+.panel::before { content: ''; position: absolute; top: -60px; right: -60px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(135,92,255,0.14) 0%, transparent 70%); pointer-events: none; }
+.panel::after { content: ''; position: absolute; bottom: -40px; left: -40px; width: 180px; height: 180px; background: radial-gradient(circle, rgba(243,255,151,0.05) 0%, transparent 70%); pointer-events: none; }
+.panel > * { position: relative; z-index: 1; }
+.panel-search { position: relative; }
+.panel-search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; stroke: rgba(255,255,252,0.35); fill: none; stroke-width: 1.5; pointer-events: none; }
+.panel-search input { width: 100%; height: 52px; padding: 0 16px 0 44px; background: rgba(255,255,252,0.04); border: 1px solid rgba(135,92,255,0.2); border-radius: 10px; color: var(--white); font-family: inherit; font-size: 14px; font-weight: 300; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+.panel-search input::placeholder { color: rgba(255,255,252,0.3); }
+.panel-search input:focus { border-color: rgba(135,92,255,0.5); box-shadow: 0 0 0 3px rgba(135,92,255,0.08); }
+/* AI mode toggle, ask button, answer (Dev Hub AI panel language) */
+.mode { display: inline-flex; gap: 4px; padding: 3px; margin-bottom: 12px; border-radius: 100px; background: rgba(255,255,252,0.05); border: 1px solid rgba(255,255,252,0.08); }
+.mode button { font-size: 11.5px; font-weight: 500; padding: 5px 12px; border-radius: 100px; border: 0; background: transparent; color: rgba(255,255,252,0.5); transition: all 0.13s; }
+.mode button:hover { color: rgba(255,255,252,0.85); }
+.mode button[aria-pressed="true"] { background: rgba(135,92,255,0.25); color: var(--white); }
+.spark { color: var(--lilac); }
+.panel-search .ask-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); height: 36px; padding: 0 18px; border-radius: 100px; border: 0; background: var(--yellow); color: var(--black); font-size: 12.5px; font-weight: 600; transition: background 0.13s; }
+.panel-search .ask-btn:hover { background: #e8f080; }
+.panel-search .ask-btn:disabled { opacity: 0.55; cursor: wait; }
+.panel-search input { padding-right: 96px; }
+.ai-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.ai-examples span { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,252,0.35); margin-right: 2px; }
+.ai-examples button { font-size: 11px; color: rgba(167,139,250,0.9); border: 1px solid rgba(135,92,255,0.25); background: rgba(135,92,255,0.08); border-radius: 100px; padding: 4px 10px; transition: all 0.13s; }
+.ai-examples button:hover { background: rgba(135,92,255,0.16); color: var(--white); }
+.ai-out { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,252,0.08); }
+.ai-thinking { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: rgba(255,255,252,0.55); }
+.dots { display: inline-flex; gap: 4px; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--purple); animation: blink 1.2s infinite ease-in-out; }
+.dots i:nth-child(2) { animation-delay: 0.15s; } .dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes blink { 0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1); } }
+.ai-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.ai-head h3 { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lilac); }
+.ai-list { list-style: none; display: grid; gap: 6px; }
+.ai-list li { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,252,0.04); border: 1px solid rgba(255,255,252,0.07); }
+.ai-list .rank { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 600; color: var(--lilac); background: rgba(135,92,255,0.18); }
+.ai-list .who { font-size: 13.5px; font-weight: 500; color: var(--white); }
+.ai-list .why { font-size: 12px; color: rgba(255,255,252,0.6); line-height: 1.5; margin-top: 2px; }
+.ai-list .open { font-size: 11.5px; color: #a78bfa; background: none; border: 0; white-space: nowrap; }
+.ai-list .open:hover { color: var(--white); text-decoration: underline; }
+.ai-note { margin-top: 10px; font-size: 12px; color: rgba(255,255,252,0.6); line-height: 1.5; }
+.ai-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+.ai-actions .show { height: 30px; padding: 0 14px; border-radius: 100px; border: 1px solid var(--yellow); background: var(--yellow); color: var(--black); font-size: 12px; font-weight: 600; }
+.ai-actions .show:hover { background: #e8f080; }
+.ai-disclaimer { font-size: 10.5px; color: rgba(255,255,252,0.35); }
+.ai-error { font-size: 12.5px; color: var(--lilac); }
+.card-why { font-size: 12px; line-height: 1.5; color: #5b3fc4; background: rgba(135,92,255,0.07); border: 1px solid rgba(135,92,255,0.18); border-radius: 10px; padding: 8px 10px; }
+.card-why b { font-weight: 600; }
+.ai-clear { border-color: var(--purple) !important; color: var(--purple) !important; }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.quick button { font-size: 11px; color: rgba(255,255,252,0.5); border: 1px solid rgba(255,255,252,0.1); background: rgba(255,255,252,0.04); border-radius: 100px; padding: 5px 11px; white-space: nowrap; transition: all 0.13s; }
+.quick button:hover { color: rgba(255,255,252,0.8); border-color: rgba(255,255,252,0.22); background: rgba(255,255,252,0.07); }
+.quick button[aria-pressed="true"] { color: var(--white); border-color: var(--purple); background: rgba(135,92,255,0.2); }
+.quick .n { margin-left: 6px; opacity: 0.6; font-variant-numeric: tabular-nums; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,252,0.07); }
+.stats div { padding: 0 1rem; border-left: 1px solid rgba(255,255,252,0.07); }
+.stats div:first-child { border-left: 0; padding-left: 0; }
+.stats dd { font-size: 26px; font-weight: 300; color: var(--white); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stats dt { font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,252,0.4); margin-top: 4px; }
+.stats div { display: flex; flex-direction: column-reverse; }
+.stats .live dd { color: var(--yellow); }
+
+/* Directory sheet (Dev Hub .tools-sheet) */
+.sheet { background: var(--surface); border: 1px solid var(--border); border-bottom: none; border-radius: 22px 22px 0 0; padding: 0 1.5rem 3rem; scroll-margin-top: var(--header-h); }
+.sheet-handle { width: 40px; height: 4px; border-radius: 4px; background: var(--border-md); margin: 10px auto 0; }
+.sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 1rem 0 0.25rem; flex-wrap: wrap; }
+.sheet-head h2 { font-size: 22px; font-weight: 400; letter-spacing: -0.02em; }
+.sheet-head p { font-size: 12.5px; color: var(--muted); font-weight: 300; }
+.sheet-head .link { font-size: 12.5px; }
+.toolbar { position: sticky; top: var(--header-h); z-index: 50; background: var(--surface); padding: 12px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
+.toolbar-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.toolbar-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hint); margin-right: 2px; }
+.pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.pill { height: 30px; padding: 0 12px; border-radius: 100px; border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 500; white-space: nowrap; transition: all 0.13s; }
+.pill:hover { border-color: var(--border-md); color: var(--text); }
+.pill[aria-pressed="true"] { background: var(--black); color: var(--lilac); border-color: var(--black); font-weight: 600; }
+.pills.small .pill { height: 26px; padding: 0 10px; font-size: 11px; border-width: 1px; }
+.select { height: 30px; padding: 0 28px 0 12px; border-radius: 100px; border: 1.5px solid var(--border); background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%235a5860' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 11px center; -webkit-appearance: none; appearance: none; font-family: inherit; font-size: 12px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.select:hover { border-color: var(--border-md); color: var(--text); }
+.count { font-size: 11.5px; color: var(--hint); margin-left: auto; white-space: nowrap; }
+.link { background: none; border: 0; padding: 0; font-size: 12px; color: var(--purple); cursor: pointer; transition: opacity 0.12s; }
+.link:hover { opacity: 0.7; text-decoration: underline; }
+
+/* Partner cards (Dev Hub .card) */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.card { background: var(--bg); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1.25rem; display: flex; flex-direction: column; gap: 10px; text-align: left; transition: border-color 0.18s, box-shadow 0.16s, transform 0.16s; }
+.card:hover { border-color: rgba(3,2,6,0.18); box-shadow: 0 4px 20px rgba(2,2,5,0.08); }
+.card-top { display: flex; gap: 12px; align-items: flex-start; }
+.mark { width: 40px; height: 40px; border-radius: 10px; flex: none; display: grid; place-items: center; background: var(--black); color: var(--lilac); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; overflow: hidden; }
+.mark img { width: 100%; height: 100%; object-fit: contain; background: var(--white); }
+.card-id { flex: 1; min-width: 0; }
+.card-name { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; }
+.card-maker { font-size: 11px; color: var(--hint); margin-top: 2px; font-weight: 500; }
+.badge { font-size: 10.5px; font-weight: 600; padding: 3px 9px; border-radius: 100px; white-space: nowrap; flex-shrink: 0; letter-spacing: 0.02em; }
+.badge.live { background: var(--yellow); color: var(--black); }
+.badge.delivered { background: rgba(213,165,227,0.25); color: #4a2060; }
+.badge.progress { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+.card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 100px; background: var(--surface); color: var(--muted); border: 1px solid rgba(3,2,6,0.15); }
+.tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--taupe)); }
+.tag.Institutional { --c: var(--purple); }
+.tag.DeFi { --c: var(--lilac); }
+.tag.Infra { --c: var(--taupe); }
+.tag.Edu { --c: transparent; }
+.tag.Edu::before { box-shadow: inset 0 0 0 1px var(--muted); }
+.tag.demo { background: rgba(213,165,227,0.2); border-color: rgba(213,165,227,0.5); color: #4a2060; }
+.tag.demo::before { display: none; }
+.card-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); }
+.card-foot .link { font-weight: 500; }
+.card-foot .meta { margin-left: auto; font-size: 10.5px; color: var(--hint); }
+
+/* Proof-of-work line */
+.rail { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding: 2px 0; }
+.rail::before, .rail::after { content: ''; position: absolute; top: 7px; height: 1.5px; left: calc(100% / 6); }
+.rail::before { right: calc(100% / 6); background: var(--border); }
+.rail::after { width: calc(var(--reach, 0) * 100% / 3); background: linear-gradient(90deg, rgba(135,92,255,0.35), var(--purple)); }
+.st { position: relative; z-index: 1; display: grid; justify-items: center; gap: 4px; }
+.st i { width: 11px; height: 11px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--border-md); }
+.st.on i { background: var(--purple); box-shadow: 0 0 0 3px rgba(135,92,255,0.12); }
+.st.live i { background: var(--yellow); box-shadow: 0 0 0 1.5px var(--black); }
+.st em { font-style: normal; font-size: 10px; color: var(--hint); }
+.st em b { color: var(--text); font-weight: 600; margin-right: 3px; font-variant-numeric: tabular-nums; }
+
+.empty { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: var(--muted); font-size: 14px; }
+.empty button { margin-top: 10px; background: none; border: 1px solid var(--border-md); border-radius: 100px; padding: 6px 14px; font-size: 12px; }
+
+/* Footer (Dev Hub .site-footer) */
+.site-footer { background: var(--black); padding: 1.5rem 2rem; text-align: center; font-size: 12px; color: var(--taupe); font-weight: 300; border-top: 1px solid rgba(255,255,252,0.05); }
+.site-footer a, .site-footer button { color: var(--yellow); background: none; border: 0; font: inherit; }
+.site-footer a:hover, .site-footer button:hover { text-decoration: underline; }
+
+/* Profile (Dev Hub .compare-panel) */
+.scrim { position: fixed; inset: 0; z-index: 190; background: rgba(3,2,6,0.45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 200; width: min(560px, 100%); display: flex; flex-direction: column; background: var(--white); border-left: 1px solid var(--border); box-shadow: -8px 0 32px rgba(3,2,6,0.1); }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.drawer-head span { font-size: 14px; font-weight: 600; }
+.x { background: none; border: none; font-size: 22px; color: var(--muted); line-height: 1; padding: 2px 6px; }
+.x:hover { color: var(--text); }
+.drawer-body { flex: 1; overflow-y: auto; padding: 1.25rem 1.25rem 2rem; }
+.p-top { display: flex; gap: 14px; align-items: center; }
+.p-top .mark { width: 52px; height: 52px; border-radius: 12px; font-size: 16px; }
+.p-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple); }
+.p-name { font-size: 26px; font-weight: 300; letter-spacing: -0.025em; line-height: 1.15; margin-top: 4px; }
+.p-status { margin-top: 12px; font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.6; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.facts div { padding: 10px 12px; border-left: 1px solid var(--border); }
+.facts div:first-child { border-left: 0; }
+.facts dt { font-size: 10px; font-weight: 500; color: var(--hint); }
+.facts dd { margin-top: 4px; font-size: 13px; font-weight: 600; }
+.p-rail { margin-top: 10px; padding: 14px 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.sec { margin-top: 1.5rem; }
+.sec h3 { font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hint); display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+.sec h3::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.sec p { font-size: 13px; line-height: 1.65; }
+.sec p + p { margin-top: 6px; }
+.soft { color: var(--muted); }
+.demos { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.demos li { font-size: 12px; font-weight: 500; padding: 4px 11px; border-radius: 100px; background: rgba(213,165,227,0.2); color: #4a2060; border: 1px solid rgba(213,165,227,0.5); }
+.projects { list-style: none; display: grid; gap: 6px; }
+.projects li { display: grid; grid-template-columns: 78px 1fr; gap: 12px; padding: 10px 12px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 10px; }
+.stage { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; align-self: start; justify-self: start; padding: 2px 7px; border-radius: 100px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+.stage.live { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
+.pj-name { font-size: 13px; font-weight: 500; }
+.pj-more { margin-top: 3px; font-size: 12px; color: var(--muted); line-height: 1.55; }
+.check { margin-top: 6px; font-size: 11px; color: #c0780a; font-weight: 500; }
+.sources { list-style: none; display: grid; gap: 6px; }
+.sources a { font-size: 12px; color: var(--purple); overflow-wrap: anywhere; }
+.sources a:hover { opacity: 0.7; text-decoration: underline; }
+.p-actions { display: flex; gap: 8px; padding: 12px 1.25rem; border-top: 1px solid var(--border); flex-shrink: 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 14px; border-radius: 100px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-size: 12px; font-weight: 500; white-space: nowrap; transition: all 0.13s; }
+.btn:hover { border-color: var(--border-md); }
+.btn.primary { background: var(--yellow); border-color: var(--yellow); color: var(--black); font-weight: 600; }
+.btn.primary:hover { background: #e8f080; border-color: #e8f080; }
+
+/* Dialogs (Dev Hub .giscus-panel) */
+dialog { color: var(--text); background: var(--white); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 64px rgba(3,2,6,0.2); padding: 0; margin: auto; }
+dialog::backdrop { background: rgba(3,2,6,0.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.dlg-head { position: sticky; top: 0; z-index: 2; background: var(--white); display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 14px 18px 12px; border-bottom: 1px solid var(--border); }
+.dlg-title { font-size: 15px; font-weight: 500; }
+.dlg-sub { font-size: 11.5px; color: var(--hint); margin-top: 3px; line-height: 1.5; max-width: 56ch; }
+.legend { width: min(560px, calc(100vw - 2rem)); }
+.legend-body { padding: 4px 18px 18px; }
+.legend h3 { font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hint); margin: 18px 0 8px; }
+.legend dl { display: grid; grid-template-columns: 92px 1fr; gap: 6px 14px; }
+.legend dt { font-size: 12px; font-weight: 600; }
+.legend dd, .legend p { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.add { width: min(720px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); }
+.add-body { padding: 4px 18px 20px; }
+.add fieldset { border: 0; margin-top: 18px; min-width: 0; }
+.add legend { font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hint); margin-bottom: 10px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.f { display: grid; gap: 5px; align-content: start; }
 .f--wide { grid-column: 1 / -1; }
-.f > span { font-size: 14px; font-weight: 500; }
-.f > span i { font-style: normal; font-weight: 400; color: var(--taupe); }
-.f small { font-size: 13px; color: var(--taupe); line-height: 1.3; }
-.add input[type=text], .add input[type=month], .add select, .add textarea {
-  width: 100%; font: inherit; font-size: 15px; color: var(--white);
-  background: rgba(255, 255, 252, 0.03); border: 1px solid var(--line-strong); border-radius: var(--r-ctl);
-  padding: 0 12px; height: 44px;
-} .add select option { background: var(--black); color: var(--white); }
-.add textarea { height: auto; min-height: 80px; padding: 10px 12px; resize: vertical; line-height: 1.3; }
-.add input:focus, .add select:focus, .add textarea:focus { outline: none; border-color: var(--white); }
-.add input::placeholder, .add textarea::placeholder { color: rgba(168, 159, 145, 0.75); }
-.add input[type=month]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; }
-.checks { display: flex; flex-wrap: wrap; gap: 10px 24px; }
-.checks label { display: flex; gap: 10px; align-items: center; font-size: 15px; cursor: pointer; }
-.checks input { appearance: none; -webkit-appearance: none; width: 16px; height: 16px; margin: 0; border: 1px solid var(--line-strong); border-radius: 4px; cursor: pointer; }
-.checks input:checked { background: var(--white); border-color: var(--white); box-shadow: inset 0 0 0 3px var(--black); }
-.proj { border-top: 1px solid var(--line); padding: 18px 0 6px; }
-.proj__top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
-.proj__top strong { font-size: 14px; font-weight: 500; }
-.add .err { margin-top: 24px; border-left: 2px solid var(--lilac); padding: 4px 0 4px 16px; font-size: 14px; line-height: 1.4; }
-.add .err ul { margin: 6px 0 0; padding-left: 18px; color: var(--taupe); }
-.add__foot { position: sticky; bottom: 0; background: rgba(3, 2, 6, 0.88); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border-top: 1px solid var(--line); padding: 16px 36px; display: flex; justify-content: flex-end; align-items: center; gap: 24px; }
-.done { padding: 28px 36px 36px; }
-.done h3 { font-size: 22px; font-weight: 500; margin-bottom: 16px; }
-.done ol { margin: 0; padding-left: 20px; line-height: 1.5; color: var(--taupe); }
-.done ol strong { color: var(--white); font-weight: 500; }
-.done code { color: var(--white); }
-.done .actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 24px; }
-.done .hint { margin: 24px 0 10px; font-size: 13px; color: var(--taupe); }
-.done pre { margin: 0; border: 1px solid var(--line); border-radius: var(--r-ctl); padding: 14px; max-height: 240px; overflow: auto; font-size: 12.5px; line-height: 1.4; color: var(--taupe); white-space: pre-wrap; overflow-wrap: anywhere; background: rgba(3, 2, 6, 0.5); }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass { background: rgba(20, 18, 26, 0.92); }
-  .drawer, dialog { background: rgba(3, 2, 6, 0.97); }
+.f > span { font-size: 12px; font-weight: 500; }
+.f > span i { font-style: normal; font-weight: 400; color: var(--hint); }
+.f small { font-size: 11px; color: var(--hint); line-height: 1.45; }
+.add input[type=text], .add input[type=month], .add select, .add textarea { width: 100%; height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); font-family: inherit; font-size: 13px; color: var(--text); outline: none; transition: border-color 0.15s; }
+.add textarea { height: auto; min-height: 72px; padding: 9px 12px; resize: vertical; line-height: 1.5; }
+.add input:focus, .add select:focus, .add textarea:focus { border-color: var(--purple); }
+.add input::placeholder, .add textarea::placeholder { color: var(--hint); }
+.checks { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.checks label { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+.checks input { appearance: none; -webkit-appearance: none; width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid #aaa; background: #f0eef8; cursor: pointer; position: relative; }
+.checks input:checked { background: var(--purple); border-color: var(--purple); }
+.checks input:checked::after { content: '✓'; position: absolute; top: -2px; left: 2px; color: white; font-size: 9px; font-weight: 700; }
+.proj { border-top: 1px solid var(--border); padding: 12px 0 4px; }
+.proj__top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.proj__top strong { font-size: 12px; font-weight: 600; }
+.err { margin-top: 16px; padding: 10px 12px; border-radius: 10px; background: rgba(213,165,227,0.15); border: 1px solid rgba(213,165,227,0.5); font-size: 12px; line-height: 1.55; }
+.err ul { margin-top: 4px; padding-left: 18px; color: var(--muted); }
+.add-foot { position: sticky; bottom: 0; background: var(--white); border-top: 1px solid var(--border); padding: 12px 18px; display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+.done { padding: 18px 18px 22px; }
+.done h3 { font-size: 16px; font-weight: 500; margin-bottom: 10px; }
+.done ol { padding-left: 18px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.done ol strong { color: var(--text); font-weight: 600; }
+.done code { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--text); }
+.done .actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 14px; }
+.done .hint { margin: 16px 0 8px; font-size: 11.5px; color: var(--hint); }
+.done pre { font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.55; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; max-height: 220px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 960px) {
+  .site-header { padding: 0 1rem; }
+  .header-btn.ghost { display: none; }
+  .wrap { padding: 0 1rem; }
+  .hero { padding: 2.25rem 0 1.75rem; }
+  .sheet { margin: 0 -1rem; padding: 0 1rem 2rem; }
+  .toolbar-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .toolbar-row::-webkit-scrollbar { display: none; }
+  .pills { flex-wrap: nowrap; }
+  .count { margin-left: 0; }
+  .ai-list li { grid-template-columns: 24px 1fr; }
+  .ai-list .open { grid-column: 2; justify-self: start; padding: 0; }
 }
-@media (max-width: 980px) {
-  :root { --gutter: 16px; }
-  .nav__inner { height: 64px; }
-  :root { --nav-logo-h: 34px; }
-  .nav__product, .nav__link { display: none; }
-  .nav__links { gap: 6px; }
-  .btn--sm { padding: 0 12px; }  
-  .mast__title { padding: 44px 0 32px; }
-  .page { grid-template-columns: 1fr; gap: 16px; padding-top: 20px; }
-  .side { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .side__inner { position: static; display: none; margin-top: 12px; }
-  .side.open .side__inner { display: grid; }
-  .filters-toggle { display: inline-flex; }
-  .toolbar { padding: 8px 8px 12px; }
-  .views { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
-  .views::-webkit-scrollbar { display: none; }
-  .views button { white-space: nowrap; }
-  body::before {
-    background:
-      radial-gradient(90vw 40vh at 50% 46%, rgba(135, 92, 255, 0.24), rgba(135, 92, 255, 0) 70%),
-      radial-gradient(70vw 30vh at 0% 100%, rgba(213, 165, 227, 0.10), rgba(213, 165, 227, 0) 70%),
-      var(--black);
-  }
-  .cols { display: none; }  .main { padding: 4px; }
-  .row { grid-template-columns: 1fr; gap: 16px; padding: 18px 14px; }
-  .list li + li { border-top: 1px solid var(--line); }
-  .st em { display: block; }
-  .drawer { top: 0; right: 0; bottom: 0; width: 100%; border-radius: 0; border: 0; padding-left: 20px; padding-right: 20px; }
-  .d-facts { grid-template-columns: 1fr 1fr 1fr; }
-  .d-facts div { padding: 12px; }
-  .grid2 { grid-template-columns: 1fr; }
-  .add__head, .add__body, .add__foot, .done { padding-left: 20px; padding-right: 20px; }
-  .legend { padding: 28px 22px; }
-  .legend dl { grid-template-columns: 1fr; gap: 4px; }
+@media (max-width: 600px) {
+  .header-btn.outline, .header-btn.filled { padding: 6px 11px; }
+  .header-actions .long { display: none; }
+  .brand span { display: none; }
+  .panel { padding: 1.25rem; }
+  .stats dd { font-size: 22px; }
+  .grid2, .facts { grid-template-columns: 1fr; }
+  .facts div { border-left: 0; border-top: 1px solid var(--border); }
+  .facts div:first-child { border-top: 0; }
+  .legend dl { grid-template-columns: 1fr; gap: 2px; }
   .legend dd { margin-bottom: 8px; }
-} @media (prefers-reduced-motion: no-preference) {
-  .drawer:not([hidden]) { animation: in 220ms ease-out; }
-  @keyframes in { from { transform: translateX(16px); opacity: 0; } to { transform: none; opacity: 1; } }
 }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
-  <a class="skip" href="#results">Skip to the directory</a>
-  <nav class="nav" aria-label="Main">
-    <div class="nav__inner">
-      <a class="nav__brand" href="#" aria-label="Canton Partners, back to top">
-        <img class="logo" src="/Canton1.svg" alt="Canton Foundation" onerror="this.remove()">
-      </a>
-      <div class="nav__links">
-        <button type="button" class="nav__link" id="open-legend">How it's measured</button>
-        <button type="button" class="nav__link" id="nav-export">Download CSV</button>        
-        <a class="btn btn--sm" id="nav-report" target="_blank" rel="noopener">Report Information</a>
-        <a class="btn btn--sm" id="nav-edit" target="_blank" rel="noopener">Edit Information</a>
-        <button type="button" class="btn btn--primary btn--sm" id="open-add">Add Organisation</button>
-      </div>
-    </div>
+<header class="site-header">
+  <a class="brand" href="#" aria-label="Canton Partners, back to top">
+    <img src="/canton.svg" alt="Canton Foundation" onerror="this.hidden=true">
+    <span>Partners</span>
+  </a>
+  <nav class="header-actions" aria-label="Main">
+    <button type="button" class="header-btn ghost" id="open-legend">How it's measured</button>
+    <a class="header-btn outline" id="nav-report" target="_blank" rel="noopener">Report<span class="long"> information</span></a>
+    <a class="header-btn outline" id="nav-edit" target="_blank" rel="noopener">Edit<span class="long"> information</span></a>
+    <button type="button" class="header-btn filled" id="open-add">Add<span class="long"> organisation</span></button>
   </nav>
-  <header class="mast">
-    <div class="mast__title">
-      <h1>Canton Partners</h1>
-      <p class="lede">Connect with Certified System Integrators &amp; Developer Studios in the Canton Ecosystem.</p>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-head">
+      <div class="eyebrow">Canton Partners</div>
+      <h1>Find the right partner to build on <em>Canton</em></h1>
+      <p>System integrators and developer studios across the Canton ecosystem, with the work they have shipped and what they can demo today.</p>
     </div>
-  </header>
-  <div class="page">
-    <aside class="side" id="side" aria-label="Filters">
-      <button type="button" class="btn filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="side-inner">Filters</button>
-      <div class="side__inner glass" id="side-inner">
-        <label class="search">
-          <span class="vh">Search organisations, clients and projects</span>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
-          <input id="q" type="search" placeholder="Search" autocomplete="off">
-        </label>
-        <fieldset class="group" id="f-kind"><legend>Type</legend></fieldset>
-        <fieldset class="group" id="f-segment"><legend>Client category</legend></fieldset>
-        <fieldset class="group" id="f-proof"><legend>Proof of work</legend></fieldset>
-        <fieldset class="group" id="f-region"><legend>Region</legend></fieldset>
-        <fieldset class="group" id="f-sort"><legend>Sort by</legend></fieldset>
-        <div class="side__foot">
-          <button type="button" class="link" id="reset">Clear filters</button>
-          <button type="button" class="link" id="export">Download this view as CSV</button>
-        </div>
+    <div class="panel">
+      <div class="mode" role="group" aria-label="Search mode">
+        <button type="button" data-mode="ai" aria-pressed="true"><span class="spark" aria-hidden="true">✦</span> Ask AI</button>
+        <button type="button" data-mode="search" aria-pressed="false">Keyword search</button>
       </div>
-    </aside>
-    <main class="main glass">
-      <div class="toolbar">
-        <nav class="views" id="views" aria-label="Views"></nav>
-        <div class="meta">
-          <p id="count" aria-live="polite"></p>
-        </div>
+      <form class="panel-search" id="ask-form" autocomplete="off">
+        <label class="vh" for="q">Ask or search for a partner</label>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+        <input id="q" type="search" maxlength="400" placeholder="Ask, e.g. Who can build tokenized deposits for a bank in Korea?">
+        <button type="submit" class="ask-btn" id="ask-btn">Ask</button>
+      </form>
+      <div class="ai-examples" id="ai-examples">
+        <span>Try:</span>
+        <button type="button">Custody partner in APAC with live work</button>
+        <button type="button">Who can demo an order book?</button>
+        <button type="button">Stablecoin issuance for a bank</button>
       </div>
-      <div class="cols" aria-hidden="true">
-        <span>Organisation</span>
-        <span>Client category</span>
-        <span class="stations"><span>Building</span><span>Delivered</span><span>Live</span></span>
+      <div class="quick" id="views" role="group" aria-label="Views"></div>
+      <div class="ai-out" id="ai-out" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="directory" aria-labelledby="dir-title">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="dir-title">Partner directory</h2>
+      <p>Select a partner to see their work on Canton, demos and sources.</p>
+    </div>
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <span class="toolbar-label">Type</span>
+        <div class="pills" id="f-kind" role="group" aria-label="Type"></div>
+        <span class="toolbar-label" style="margin-left:10px">Proof</span>
+        <div class="pills" id="f-proof" role="group" aria-label="Proof of work"></div>
+        <button type="button" class="pill ai-clear" id="ai-clear" hidden>AI shortlist ×</button>
+        <span class="count" id="count" aria-live="polite"></span>
       </div>
-      <ol class="list" id="results"></ol>
-      <p class="empty" id="empty" hidden>No organisation matches. Clear a filter or try a broader search.</p>
-    </main>
+      <div class="toolbar-row">
+        <span class="toolbar-label">Clients</span>
+        <div class="pills small" id="f-segment" role="group" aria-label="Client category"></div>
+        <select class="select" id="f-region" aria-label="Region"></select>
+        <select class="select" id="f-sort" aria-label="Sort by">
+          <option value="proof">Sort: proof of work</option>
+          <option value="name">Sort: name</option>
+        </select>
+        <button type="button" class="link" id="reset">Clear</button>
+      </div>
+    </div>
+    <div class="grid" id="results"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p><span id="updated"></span> To correct a listing, use <a id="foot-edit" target="_blank" rel="noopener">Edit information</a> or <button type="button" id="export">download this view as CSV</button>.</p>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="p-name" hidden>
+  <div class="drawer-head"><span>Partner profile</span><button type="button" class="x" id="close" aria-label="Close profile">×</button></div>
+  <div class="drawer-body" id="drawer-body"></div>
+  <div class="p-actions" id="p-actions"></div>
+</aside>
+
+<dialog class="legend" id="legend" aria-labelledby="legend-title">
+  <div class="dlg-head">
+    <div><div class="dlg-title" id="legend-title">How proof of work is measured</div>
+    <div class="dlg-sub">Only work underway or done is listed. Deals still in talks or scoping are confidential and not shown.</div></div>
+    <form method="dialog"><button class="x" aria-label="Close">×</button></form>
   </div>
-  <footer class="foot">
-    <p id="updated"></p>
-    <p>To correct an organisation, edit its file in orgs/ with a pull request.</p>
-  </footer>
-  <div class="scrim" id="scrim" hidden></div>
-  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
-    <button type="button" class="btn drawer__close" id="close">Close</button>
-    <div id="drawer-body"></div>
-  </aside>
-  <dialog class="add" id="add" aria-labelledby="add-title">
-    <form id="add-form" novalidate>
-      <div class="add__head">
-        <div>
-          <h2 id="add-title">Add an organisation</h2>
-          <p>For organisations not in the directory yet. GitHub opens with the file ready and you confirm. To change an existing organisation, edit its file in orgs/ with a pull request.</p>
-        </div>
-        <button type="button" class="btn" data-close>Close</button>
-      </div>
-      <div class="add__body" id="add-fields">
-        <fieldset>
-          <legend>The organisation</legend>
-          <div class="grid2">
-            <label class="f f--wide"><span>Name</span><input type="text" name="name" autocomplete="off"></label>
-            <label class="f"><span>Type</span>
-              <select name="kind"><option value="">Choose</option><option>SI</option><option>Dev studio</option></select></label>
-            <label class="f"><span>Type, in more detail <i>(optional)</i></span><input type="text" name="typeDetail" placeholder="Regulated market infra + integrator"></label>
-            <label class="f"><span>Region</span>
-              <select name="region"><option value="">Choose</option><option>APAC</option><option>Americas</option><option>Europe</option><option>MENA</option><option>Global</option><option>Not recorded</option></select></label>
-            <label class="f"><span>Country or focus <i>(optional)</i></span><input type="text" name="regionDetail" placeholder="South Korea"></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Client category</legend>
-          <div class="checks">
-            <label><input type="checkbox" name="segments" value="Institutional"> Institutional</label>
-            <label><input type="checkbox" name="segments" value="DeFi &amp; retail"> DeFi &amp; retail</label>
-            <label><input type="checkbox" name="segments" value="Infrastructure &amp; nodes"> Infrastructure &amp; nodes</label>
-            <label><input type="checkbox" name="segments" value="Developer education"> Developer education</label>
-          </div>
-          <label class="f" style="margin-top:18px"><span>Why this category</span>
-            <input type="text" name="segmentBasis" placeholder="Built a tokenized deposit POC for a Korean bank">
-            <small>Base it on clients and products you can see, not on what the firm says about itself.</small></label>
-        </fieldset>
-        <fieldset>
-          <legend>Relationship with the Foundation</legend>
-          <div class="grid2">
-            <label class="f"><span>Tier</span>
-              <select name="tier"><option value="">Choose</option><option>Core</option><option>Active</option><option>Early</option><option>Pipeline</option></select>
-              <small>Not sure? Use Pipeline.</small></label>
-            <label class="f"><span>Working with us since <i>(optional)</i></span><input type="month" name="internalStart"></label>
-            <label class="f f--wide"><span>Engagement status</span><input type="text" name="status" placeholder="Needs onboarding">
-              <small>Include the word "onboarding" if they need it, so they appear under Need onboarding.</small></label>
-            <label class="f f--wide"><span>Role in the Canton ecosystem <i>(optional)</i></span><input type="text" name="roles" placeholder="General Foundation member; runs a validator"></label>
-            <label class="f f--wide"><span>First public Canton activity <i>(optional)</i></span><input type="text" name="firstActivity" placeholder="Jun 2026 (MOU with Canton Foundation)"></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Proof of work</legend>
-          <div id="add-projects"></div>
-          <button type="button" class="link" id="add-project" style="margin-top:12px">Add another project</button>
-        </fieldset>
-        <fieldset>
-          <legend>Assessment (optional)</legend>
-          <div class="grid2">
-            <label class="f f--wide"><span>Strengths</span><input type="text" name="strengths"></label>
-            <label class="f f--wide"><span>Credibility outside Canton</span><input type="text" name="credibility">
-              <small>Mark claims you have not verified as "(self-reported)".</small></label>
-            <label class="f f--wide"><span>Open questions</span><input type="text" name="openQuestions"></label>
-            <label class="f f--wide"><span>Source links</span><textarea name="sources" placeholder="One https:// link per line"></textarea></label>
-          </div>
-        </fieldset>
-
-        <div class="err" id="add-errors" role="alert" hidden></div>
-      </div>
-
-      <div class="done" id="add-done" hidden></div>
-
-      <div class="add__foot" id="add-foot">
-        <button type="button" class="link" data-close>Cancel</button>
-        <button type="submit" class="btn btn--primary">Continue to GitHub</button>
-      </div>
-    </form>
-  </dialog>
-  <dialog class="legend" id="legend" aria-labelledby="legend-title">
-    <h2 id="legend-title">How proof of work is measured</h2>
-    <p>Each organisation's logged projects are counted at five stages, earliest on the left. The line is filled up to the furthest stage they have reached. A yellow point means work is live on MainNet.</p>
-    <dl style="margin-top:16px">
+  <div class="legend-body">
+    <h3>Stages</h3>
+    <dl>
       <dt>Building</dt><dd>In design, built locally, or running on TestNet.</dd>
       <dt>Delivered</dt><dd>Demo or POC completed.</dd>
       <dt>Live</dt><dd>Live on MainNet.</dd>
@@ -487,7 +403,7 @@ dialog::backdrop { background: rgba(3, 2, 6, 0.6); -webkit-backdrop-filter: blur
     <h3>Institution-ready</h3>
     <p>Serves institutional clients and has work live or delivered. Start here when an institution asks for an SI.</p>
     <h3>Client category</h3>
-    <p>Based on the clients and products we can see, not on what the firm says about itself. Each profile gives the reason. Institutional is reserved for partners with proven delivery for large financial institutions, ideally in production.</p>
+    <p>Based on the clients and products we can see, not on what the firm says about itself. Institutional is reserved for partners with proven delivery for large financial institutions, ideally in production.</p>
     <h3>Tier (shown on profiles)</h3>
     <dl>
       <dt>Core</dt><dd>Super Validator, or Foundation member with MainNet work, or a regulated partner with live deployments.</dd>
@@ -495,204 +411,290 @@ dialog::backdrop { background: rgba(3, 2, 6, 0.6); -webkit-backdrop-filter: blur
       <dt>Early</dt><dd>Some public Canton signal but no tracked project.</dd>
       <dt>Pipeline</dt><dd>A target; no Canton activity found yet, or not researched.</dd>
     </dl>
-    <form method="dialog"><button class="btn">Close</button></form>
-  </dialog>
-  <script>
-  window.SI_CONFIG = { repo: "canton-network-devs/CF-SI-Dashboard", branch: "main" };
-  </script>
-  <script id="directory-data">
+  </div>
+</dialog>
+
+<dialog class="add" id="add" aria-labelledby="add-title">
+  <form id="add-form" novalidate>
+    <div class="dlg-head">
+      <div><div class="dlg-title" id="add-title">Add an organisation</div>
+      <div class="dlg-sub">For organisations not in the directory yet. GitHub opens with the file ready and you confirm. To change an existing organisation, use Edit information.</div></div>
+      <button type="button" class="x" data-close aria-label="Close">×</button>
+    </div>
+    <div class="add-body" id="add-fields">
+      <fieldset>
+        <legend>The organisation</legend>
+        <div class="grid2">
+          <label class="f f--wide"><span>Name</span><input type="text" name="name" autocomplete="off"></label>
+          <label class="f"><span>Type</span><select name="kind"><option value="">Choose</option><option>SI</option><option>Dev studio</option></select></label>
+          <label class="f"><span>Type, in more detail <i>(optional)</i></span><input type="text" name="typeDetail" placeholder="Regulated market infra + integrator"></label>
+          <label class="f"><span>Region</span><select name="region"><option value="">Choose</option><option>APAC</option><option>Americas</option><option>Europe</option><option>MENA</option><option>Global</option><option>Not recorded</option></select></label>
+          <label class="f"><span>Country or focus <i>(optional)</i></span><input type="text" name="regionDetail" placeholder="South Korea"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Client category</legend>
+        <div class="checks">
+          <label><input type="checkbox" name="segments" value="Institutional"> Institutional</label>
+          <label><input type="checkbox" name="segments" value="DeFi &amp; retail"> DeFi &amp; retail</label>
+          <label><input type="checkbox" name="segments" value="Infrastructure &amp; nodes"> Infrastructure &amp; nodes</label>
+          <label><input type="checkbox" name="segments" value="Developer education"> Developer education</label>
+        </div>
+        <label class="f" style="margin-top:14px"><span>Why this category</span>
+          <input type="text" name="segmentBasis" placeholder="Built a tokenized deposit POC for a Korean bank">
+          <small>Base it on clients and products you can see. Institutional is only for proven delivery to large financial institutions.</small></label>
+      </fieldset>
+      <fieldset>
+        <legend>Relationship with the Foundation</legend>
+        <div class="grid2">
+          <label class="f"><span>Tier</span><select name="tier"><option value="">Choose</option><option>Core</option><option>Active</option><option>Early</option><option>Pipeline</option></select><small>Not sure? Use Pipeline.</small></label>
+          <label class="f"><span>Working with us since <i>(optional)</i></span><input type="month" name="internalStart"></label>
+          <label class="f f--wide"><span>Engagement status</span><input type="text" name="status" placeholder="Needs onboarding"></label>
+          <label class="f f--wide"><span>Role in the Canton ecosystem <i>(optional)</i></span><input type="text" name="roles" placeholder="General Foundation member; runs a validator"></label>
+          <label class="f f--wide"><span>First public Canton activity <i>(optional)</i></span><input type="text" name="firstActivity" placeholder="Jun 2026 (MOU with Canton Foundation)"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Proof of work</legend>
+        <p class="f" style="margin-bottom:8px"><small>Only work being built, delivered or live. Deals in talks or scoping are confidential and don't go here.</small></p>
+        <div id="add-projects"></div>
+        <button type="button" class="link" id="add-project" style="margin-top:10px">Add another project</button>
+      </fieldset>
+      <fieldset>
+        <legend>Assessment (optional)</legend>
+        <div class="grid2">
+          <label class="f f--wide"><span>Strengths</span><input type="text" name="strengths"></label>
+          <label class="f f--wide"><span>Credibility outside Canton</span><input type="text" name="credibility"><small>Mark claims you have not verified as "(self-reported)".</small></label>
+          <label class="f f--wide"><span>Open questions</span><input type="text" name="openQuestions"></label>
+          <label class="f f--wide"><span>Source links</span><textarea name="sources" placeholder="One https:// link per line"></textarea></label>
+        </div>
+      </fieldset>
+      <div class="err" id="add-errors" role="alert" hidden></div>
+    </div>
+    <div class="done" id="add-done" hidden></div>
+    <div class="add-foot" id="add-foot">
+      <button type="button" class="link" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Continue to GitHub</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+window.SI_CONFIG = { repo: "canton-network-devs/CF-SI-Dashboard", branch: "main" };
+</script>
+<script id="directory-data">
 /* DATA-START (filled in by build.py from orgs/*.json; do not edit by hand) */
-window.SI_DIRECTORY = {"updated": "2026-10-30", "orgs": [{"name": "5North", "kind": "Dev studio", "region": "Global", "tier": "Core", "status": "Deployed on Mainnet", "typeDetail": "Dev studio / venture studio", "regionDetail": "Global", "segmentBasis": "Loop retail wallet and Lighthouse explorer; approved NaaS provider", "roles": "Super Validator; Premier Foundation member; founder Yiannis Varelas on the CF board; Loop wallet (featured app); 5N Lighthouse explorer; approved NaaS validator provider", "firstActivity": "Founding-era Premier member and SV (exact start not recorded)", "internalStart": "", "strengths": "Wallet UX, explorers, foundational Canton infrastructure", "credibility": "Also active as an investor (listed on Ecosystem VC tab)", "openQuestions": "Add named projects to the Engagement tab", "segments": ["DeFi & retail", "Infrastructure & nodes"], "demos": [], "sources": ["https://canton.foundation/about-the-foundation/", "https://www.cantonecosystem.com/"], "projects": [{"notes": "Add named projects (e.g. Loop wallet, Lighthouse explorer)", "name": "(project not named in sheet)", "check": "", "description": "", "timeline": "", "stage": "Live / Mainnet"}]}, {"name": "AHA", "kind": "Dev studio", "region": "Global", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "Americas and Europe", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Confirm whether this is AngelHack", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "AngelHack", "kind": "Dev studio", "region": "Global", "tier": "Core", "status": "1 live, 1 on TestNet", "typeDetail": "Developer education + dev studio", "regionDetail": "Global (APAC-heavy)", "segmentBasis": "Canton Core Academy and hackathons; building Kairo RFQ DEX and Sanctum", "roles": "Super Validator; General Foundation member; ran Canton Core Academy, Canton Construct ideathon (Nov 2025) and Canton Catalyst 2026 showcase (Mar 2026)", "firstActivity": "Sep 2025 (Canton Core Academy launch)", "internalStart": "", "strengths": "Developer funnel at scale: education, hackathons, incubation; now also building apps", "credibility": "Founded 2011; reports 25,000+ developers through the Canton Academy programme", "openQuestions": "Refresh Kairo/Sanctum status (March targets); is 'AHA' on the Expansion tab the same org?", "segments": ["Developer education", "DeFi & retail"], "demos": [], "sources": ["https://www.canton.network/blog/angelhack-launches-canton-core-academy", "https://angelhack.com/case-studies/service/developer-quests/"], "projects": [{"notes": "Timeline is from March; refresh status", "name": "Kairo", "check": "", "description": "RFQ DEX", "timeline": "Open Beta - Mid March", "stage": "Live / Mainnet"}, {"notes": "Mainnet target (March) has passed; confirm whether it launched", "name": "Sanctum", "check": "", "description": "Tokenisation platform", "timeline": "Mainnet - March", "stage": "Testnet"}]}, {"name": "Antier", "kind": "Dev studio", "region": "APAC", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "India", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "Aracore", "kind": "SI", "region": "APAC", "tier": "Pipeline", "status": "Needs onboarding", "typeDetail": "System integrator / settlement infra", "regionDetail": "South Korea (US subsidiary of BPMG)", "segmentBasis": "", "roles": "No public Canton activity found", "firstActivity": "", "internalStart": "", "strengths": "Institutional Settlement Network (ISN) for cross-border stablecoin settlement", "credibility": "MOU with HashKey and Kbank (Jul 2026); earlier Kbank KRW stablecoin PoCs in Thailand and UAE; joined Global Dollar Network (Sep 2026)", "openQuestions": "Onboarding plan and Canton use case scope; Validate delivery for large financial institutions before tagging Institutional", "segments": [], "demos": [], "sources": ["https://www.aracore.io/", "https://group.hashkey.com/en/newsroom/hashkey-signs-strategic-mou-with-kbank-and-bpmg-to-strengthen-asia-connect-ecosystem", "https://www.einpresswire.com/article/943041508/aracore-joins-global-dollar-network-accelerating-global-expansion-of-isn"], "projects": []}, {"name": "Avicenne", "kind": "Dev studio", "region": "MENA", "tier": "Early", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "Middle East", "segmentBasis": "", "roles": "Listed on Canton ecosystem site as service provider and validator: Daml design, architecture and vendor review, bank integration, executive training", "firstActivity": "", "internalStart": "", "strengths": "Stablecoin rails, tokenization, custody integration, due diligence", "credibility": "Self-reported: scaled USD0 to ~US$1.8B TVL; confidential auction with Zama (US$121M committed)", "openQuestions": "Any Canton client work yet?; Validate delivery for large financial institutions before tagging Institutional", "segments": [], "demos": [], "sources": ["https://www.cantonecosystem.com/ecosystem/avicenne-studio"], "projects": []}, {"name": "BaaS ID", "kind": "SI", "region": "APAC", "tier": "Pipeline", "status": "Needs onboarding", "typeDetail": "System integrator", "regionDetail": "Taiwan", "segmentBasis": "", "roles": "No public Canton activity found", "firstActivity": "", "internalStart": "", "strengths": "Decentralised identity (W3C DID) and secure storage", "credibility": "Subsidiary of BaaS Innovation, Taiwan's first listed blockchain company (TPEx 3555)", "openQuestions": "Confirm legal entity (BaaSid vs BaaS Innovation); Validate delivery for large financial institutions before tagging Institutional", "segments": [], "demos": [], "sources": ["https://www.fintechspace.com.tw/en/fintech_team/baas-innovation-co-ltd/", "https://www.taiwanarena.tech/startups-detail/BaaSidInternational/"], "projects": []}, {"name": "BootNode", "kind": "Dev studio", "region": "Americas", "tier": "Early", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "LATAM", "segmentBasis": "Open Canton learning path", "roles": "Published an open 'Canton Learning Path' repo on GitHub", "firstActivity": "", "internalStart": "", "strengths": "Developer education content", "credibility": "", "openQuestions": "Any client builds?", "segments": ["Developer education"], "demos": [], "sources": ["https://github.com/BootNodeDev/canton-learning-path"], "projects": []}, {"name": "BSOS", "kind": "SI", "region": "APAC", "tier": "Early", "status": "Needs onboarding; runs a validator", "typeDetail": "System integrator", "regionDetail": "Taiwan", "segmentBasis": "", "roles": "Listed on Canton ecosystem site as a validator (stablecoin payments, tokenization)", "firstActivity": "", "internalStart": "", "strengths": "Supply-chain finance, stablecoin payments, RWA tokenization", "credibility": "Founded 2018; J.P. Morgan Quorum's first technical partner in Asia; R3 Corda venture programme; CB Insights 2021 list; clients incl. Foxconn MIH and Wistron", "openQuestions": "Which network is the validator on?; Validate delivery for large financial institutions before tagging Institutional", "segments": [], "demos": [], "sources": ["https://www.cantonecosystem.com/ecosystem/bsos", "https://bsos.co/", "https://medium.com/bsos-taiwan/about"], "projects": []}, {"name": "Cantor8", "kind": "Dev studio", "region": "Not recorded", "tier": "Core", "status": "Deployed on Mainnet", "typeDetail": "Dev studio / product builder", "regionDetail": "", "segmentBasis": "C8 retail wallet, swap and vault; approved NaaS provider", "roles": "General Foundation member (logo on CF site ~Nov 2025); approved NaaS validator provider; C8 Wallet featured app", "firstActivity": "~Nov 2025 (Foundation membership, proxy)", "internalStart": "", "strengths": "Wallets, swap modules, vaults; Daml engineering and validator infrastructure", "credibility": "Self-described 'ConsenSys of Canton' (HackerNoon profile); treat as marketing", "openQuestions": "Region and team size not recorded", "segments": ["DeFi & retail", "Infrastructure & nodes"], "demos": [], "sources": ["https://canton.foundation/about-the-foundation/", "https://hackernoon.com/cantor8-building-the-future-of-canton-network"], "projects": [{"notes": "", "name": "Wallet", "check": "", "description": "C8 Wallet", "timeline": "", "stage": "Live / Mainnet"}, {"notes": "", "name": "Swap", "check": "", "description": "", "timeline": "", "stage": "Live / Mainnet"}, {"notes": "", "name": "Registry", "check": "", "description": "", "timeline": "", "stage": "Live / Mainnet"}, {"notes": "", "name": "Private transfer", "check": "", "description": "", "timeline": "", "stage": "Live / Mainnet"}]}, {"name": "Co-Builders", "kind": "Dev studio", "region": "Americas", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "LATAM", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "Conviction", "kind": "Dev studio", "region": "APAC", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "Vietnam", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "COZ", "kind": "Dev studio", "region": "Americas", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "LATAM", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "Deloitte", "kind": "SI", "region": "Global", "tier": "Active", "status": "Not engaged in sheet", "typeDetail": "System integrator (Big 4)", "regionDetail": "Global", "segmentBasis": "Big 4; Canton Network launch participant", "roles": "Among 2023 Canton Network launch participants; listed on the Canton ecosystem site as a service provider with Daml expertise", "firstActivity": "May 2023 (Canton Network launch)", "internalStart": "", "strengths": "Advisory and delivery across most network utilities", "credibility": "Big 4 firm", "openQuestions": "Identify the current Canton practice lead", "segments": ["Institutional"], "demos": [], "sources": ["https://www.cantonecosystem.com/", "https://fortune.com/crypto/2023/05/09/deloitte-goldman-sachs-microsoft-among-institutional-players-partnering-on-new-blockchain-network/"], "projects": []}, {"name": "EY", "kind": "SI", "region": "Global", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "System integrator (Big 4)", "regionDetail": "Global", "segmentBasis": "Global Big 4", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "", "segments": ["Institutional"], "demos": [], "sources": [], "projects": []}, {"name": "Fairsquare Labs", "kind": "SI", "region": "APAC", "tier": "Early", "status": "No active Canton project yet", "typeDetail": "System integrator", "regionDetail": "South Korea", "segmentBasis": "", "roles": "Website lists Digital Asset among global partners; nothing live on Canton", "firstActivity": "", "internalStart": "", "strengths": "Security-token infrastructure, MPC wallets, work with Korean market infrastructure", "credibility": "Built Hanwha Investment & Securities' tokenized securities platform; Progmat + KDAC MOU (Feb 2025); works with KSD and KRX consortium; Series A US$7M (2022)", "openQuestions": "Hanwha reportedly uses Canton for settlement; is Fairsquare involved?; Validate delivery for large financial institutions before tagging Institutional", "segments": [], "demos": [], "sources": ["https://www.fairsquarelab.com/", "https://www.techtimes.com/articles/326919/20260907/hanwha-bets-three-blockchain-rails-own-korea-tokenized-securities.htm", "https://app.dealroom.co/companies/fairsquarelab"], "projects": []}, {"name": "Fintech Stable", "kind": "Dev studio", "region": "MENA", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "MENA", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "FP Block", "kind": "Dev studio", "region": "Europe", "tier": "Early", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "UK", "segmentBasis": "Not enough information", "roles": "General Foundation member as FP Complete Corporation (logo ~May 2026)", "firstActivity": "~May 2026 (Foundation membership, proxy)", "internalStart": "", "strengths": "Haskell/Rust engineering lineage (FP Complete)", "credibility": "", "openQuestions": "What have they built on Canton?", "segments": [], "demos": [], "sources": ["https://canton.foundation/about-the-foundation/"], "projects": []}, {"name": "Hexaware", "kind": "SI", "region": "Global", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "System integrator (large)", "regionDetail": "Global", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity; Validate delivery for large financial institutions before tagging Institutional", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "HydraX", "kind": "SI", "region": "APAC", "tier": "Core", "status": "3 live", "typeDetail": "Regulated market infra + integrator", "regionDetail": "Singapore / SE Asia", "segmentBasis": "MAS-regulated; live deployments with SE Asian exchanges and custodians; approved NaaS provider", "roles": "Approved NaaS validator provider; launched Sigma Value Token, first tokenised structured product on Canton (Apr 2025); Canton Buildcast Ep. 6 (May 2025); HX Gateway API (Jul 2026)", "firstActivity": "Apr 2025 (Sigma Value Token launch)", "internalStart": "", "strengths": "Licensed broker, exchange and custodian; REST API that removes the need for Daml expertise", "credibility": "MAS-regulated; reports >US$100M tokenised on Canton via DA Registry", "openQuestions": "", "segments": ["Institutional"], "demos": ["Order book infrastructure", "Custody solutions"], "sources": ["https://www.canton.network/news/hydra-x-launches-the-sigma-value-token-on-the-canton-network", "https://macaubusiness.com/hydra-x-launches-hx-gateway-api-to-advance-institutional-adoption-on-the-canton-network/"], "projects": [{"notes": "", "name": "SDAX (Singapore digital asset exchange)", "check": "", "description": "", "timeline": "Q2 2026", "stage": "Live / Mainnet"}, {"notes": "", "name": "EXN (Labuan crypto brokerage)", "check": "", "description": "", "timeline": "Q2 2026", "stage": "Live / Mainnet"}, {"notes": "", "name": "Jadaex (Malaysia digital assets custodian)", "check": "", "description": "", "timeline": "Q2 2026", "stage": "Live / Mainnet"}]}, {"name": "Hypotenuse Labs", "kind": "Dev studio", "region": "Global", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "Global", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "Infosys", "kind": "SI", "region": "Global", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "System integrator (large)", "regionDetail": "Global", "segmentBasis": "Large financial SI", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "", "segments": ["Institutional"], "demos": [], "sources": [], "projects": []}, {"name": "IntellectEU", "kind": "SI", "region": "Europe", "tier": "Core", "status": "Deployed on Mainnet", "typeDetail": "System integrator", "regionDetail": "Europe / Global", "segmentBasis": "Catalyst suite for institutional payments and digital assets; approved NaaS provider", "roles": "Super Validator; Premier Foundation member; Head of Product on the CF board; approved NaaS validator provider; Dev Fund grantee (milestones reviewed by DevRel)", "firstActivity": "Founding-era Premier member and SV (exact start not recorded)", "internalStart": "", "strengths": "Institutional payments and integration layer; Canton-native product suite", "credibility": "Established financial-services SI", "openQuestions": "Name the MainNet projects and clients", "segments": ["Institutional", "Infrastructure & nodes"], "demos": [], "sources": ["https://canton.foundation/about-the-foundation/", "https://canton.foundation/validators/"], "projects": [{"notes": "Add named projects", "name": "(project not named in sheet)", "check": "", "description": "", "timeline": "", "stage": "Live / Mainnet"}]}, {"name": "Knova", "kind": "SI", "region": "Americas", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "System integrator", "regionDetail": "USA", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Focus: FIs and institutions (no startups), per sheet; Validate delivery for large financial institutions before tagging Institutional", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "KPMG", "kind": "SI", "region": "Global", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "System integrator (Big 4)", "regionDetail": "Global", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity; Validate delivery for large financial institutions before tagging Institutional", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "Labrys", "kind": "Dev studio", "region": "APAC", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "Australia", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "Launchnodes Labs", "kind": "Dev studio", "region": "Not recorded", "tier": "Active", "status": "Infra live; apps local/design", "typeDetail": "Node provider + dev studio", "regionDetail": "", "segmentBasis": "White-label NaaS provider; P2P trading and vault apps in progress", "roles": "General Foundation member (logo ~Oct 2025); approved white-label, multi-tenant NaaS provider", "firstActivity": "~Oct 2025 (Foundation membership, proxy)", "internalStart": "", "strengths": "Node operations and staking infrastructure", "credibility": "Non-custodial staking and node provider across networks", "openQuestions": "Engagement row says Mainnet but its own description says apps are local; reconcile", "segments": ["Infrastructure & nodes", "DeFi & retail"], "demos": [], "sources": ["https://www.canton.network/ecosystem/launchnodes", "https://www.launchnodes.com/canton/"], "projects": [{"notes": "", "name": "FlowP2P", "check": "row marked Mainnet but own description says local environment, targeting DevNet/TestNet next", "description": "Peer-to-peer buying and selling of any CIP-56 token", "timeline": "", "stage": "Local / Designed"}, {"notes": "Same conflict as FlowP2P", "name": "Vault", "check": "", "description": "Infrastructure-independent multisig vault", "timeline": "", "stage": "Local / Designed"}, {"notes": "Design phase", "name": "Lido Yield", "check": "", "description": "Makes Lido staking yield available to CC holders on Canton via Chainlink", "timeline": "", "stage": "Local / Designed"}, {"notes": "Local environment", "name": "Knowledge Engine", "check": "", "description": "Incentivised quiz app to help Daml devs get started", "timeline": "", "stage": "Local / Designed"}]}, {"name": "Lazer", "kind": "Dev studio", "region": "Americas", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "Canada", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "LG CNS", "kind": "SI", "region": "APAC", "tier": "Pipeline", "status": "Needs onboarding", "typeDetail": "System integrator (large)", "regionDetail": "South Korea", "segmentBasis": "Large financial and public-sector SI", "roles": "No public Canton activity found", "firstActivity": "", "internalStart": "", "strengths": "Finance and public-sector SI at scale; AI and cloud", "credibility": "One of Korea's largest IT SIs; Google Cloud Partner of the Year (Korea) 2026", "openQuestions": "", "segments": ["Institutional"], "demos": [], "sources": ["https://www.thelec.net/news/articleView.html?idxno=6763"], "projects": []}, {"name": "LimeChain", "kind": "Dev studio", "region": "Europe", "tier": "Active", "status": "Tokenization development, Factoring platform development in progress, regular CIP participant", "typeDetail": "Blockchain consulting & engineering (est. 2017)", "regionDetail": "Europe-based; Geography-agnostic delivery", "segmentBasis": "Receivables tokenisation POC for a specialist factoring provider; MainNet validator; DeFi lending contracts and backend automation", "roles": "Community Tech Partner (forum developer guidance); MainNet validator; Dev Fund applicant (FRED: Daml Development Reload, with Digital Asset; Daml tooling proposal in preparation); engineers in the Token Standards / Asset Standards, Daml Language & Developer Tooling, and DAR Package Management & App Lifecycle SIGs; dedicated Canton development services", "firstActivity": "Apr 2026 (validator-operator application published)", "internalStart": "", "strengths": "Use-case discovery & architecture, Daml application and asset-lifecycle design, financial-system and identity-attestation integration, protocol / SDK / developer tooling", "credibility": "Engineering since 2017 across digital debt and credit platforms, institutional apps, DeFi lending and consumer tokens; accepted upstream SDK contributions, published smart-contract debugging and subgraph unit-testing tools, EVM-compatibility standards", "openQuestions": "", "segments": ["Institutional", "Infrastructure & nodes", "DeFi & retail"], "demos": ["Receivables tokenisation & factoring", "Daml developer tooling & education (FRED)", "Daml test output & Studio tooling (proposal in preparation)"], "sources": ["https://limechain.tech/canton-network-development-services", "https://github.com/canton-foundation/canton-dev-fund/pull/937", "https://github.com/canton-foundation/canton-dev-fund/pull/870"], "projects": [{"notes": "", "name": "Receivables tokenisation & factoring POC", "check": "", "description": "On-chain shadow system for a specialist factoring provider, reconciling invoice lifecycle with operational records across Canton and two other chains", "timeline": "", "stage": "Delivered demo / POC"}, {"notes": "", "name": "FRED: Daml Development Reload", "check": "", "description": "Dev Fund proposal (Developer Experience, Tooling & Education RFP), co-delivered with Digital Asset; proposal under review", "timeline": "Oct 2026", "stage": "Local / Designed"}, {"notes": "", "name": "Daml test output, diagnostics & Studio workflow", "check": "", "description": "Dev Fund proposal in preparation (RFP 19/18): JSON output for dpm test, readable diagnostics, Studio build/test controls; from LimeChain's Daml IDE gaps review", "timeline": "Q4 2026", "stage": "Local / Designed"}]}, {"name": "Lync", "kind": "Dev studio", "region": "APAC", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "India", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "Moonsong Labs", "kind": "Dev studio", "region": "Global", "tier": "Active", "status": "Demos delivered; building VaultKit", "typeDetail": "Dev studio + product builder", "regionDetail": "USA / Europe / Global", "segmentBasis": "VaultKit institutional vault product; dpm tooling merged upstream; Community Tech Partner", "roles": "General Foundation member; Community Tech Partner; Dev Fund grantee (Git-based DAR dependencies for dpm); QuickStart Uplift proposal with Digital Asset; Service Provider on the Canton Network Ecosystem", "firstActivity": "Q4 2025 (public stablecoin + yield vault reference architecture)", "internalStart": "", "strengths": "Daml-certified engineering, institutional vaults, developer tooling, compliance", "credibility": "Shipped production systems across several ecosystems including Ethereum, Solana, ZKsync, and Polkadot (Moonbeam)", "openQuestions": "", "segments": ["Institutional", "Developer education"], "demos": ["Institutional vaults"], "sources": ["https://github.com/canton-foundation/canton-dev-fund/pull/105", "https://github.com/canton-foundation/canton-dev-fund/pull/926", "https://canton.foundation/about-the-foundation/", "https://vaults.moonsonglabs.dev/demo", "https://github.com/Moonsong-Labs/canton-vaults", "https://moonsonglabs.com/blog/moonsong-labs-joins-canton-ecosystem-launches-institutional-readiness-guide/"], "projects": [{"notes": "", "name": "VaultKit", "check": "", "description": "Lets institutions launch and run vaults on Canton: Daml contracts, APIs, console", "timeline": "", "stage": "Building"}, {"notes": "", "name": "Canton Vaults Patterns", "check": "", "description": "Open-source Daml vault patterns: KYB access, pluggable fees & private logic", "timeline": "Sep 2026", "stage": "Delivered demo / POC"}, {"notes": "", "name": "Git-Based DAR Dependencies for dpm", "check": "", "description": "Dev Fund grant; merged into Digital Asset's dpm", "timeline": "Oct 2026", "stage": "Delivered demo / POC"}, {"notes": "", "name": "Private Stablecoin", "check": "", "description": "Compliant stablecoin with private holdings, deposited into a yield vault", "timeline": "Q4 2025", "stage": "Delivered demo / POC"}, {"notes": "", "name": "Canton Readiness Guide", "check": "", "description": "Free guide for institutions planning a first Canton deployment", "timeline": "Jun 2026", "stage": "Delivered demo / POC"}]}, {"name": "No Witness Labs", "kind": "Dev studio", "region": "Global", "tier": "Early", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "Global", "segmentBasis": "Not enough information", "roles": "General Foundation member (logo ~Sep 2026)", "firstActivity": "~Sep 2026 (Foundation membership, proxy)", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "What have they built on Canton?", "segments": [], "demos": [], "sources": ["https://canton.foundation/about-the-foundation/"], "projects": []}, {"name": "Nodeinfra", "kind": "SI", "region": "APAC", "tier": "Active", "status": "Demos delivered", "typeDetail": "System integrator / infra", "regionDetail": "South Korea", "segmentBasis": "Tokenized deposit, stablecoin and MMF demos; approved NaaS provider", "roles": "Approved NaaS validator provider; public canton-tta test harness repo; offers Canton Zenith rollups", "firstActivity": "", "internalStart": "", "strengths": "Validator operations, private synchronizers, rollup infrastructure", "credibility": "Official Polygon Labs RaaS partner in Korea; runs Korbit's L2 infra", "openQuestions": "Which network were demos on, and for which clients?", "segments": ["Institutional", "Infrastructure & nodes"], "demos": [], "sources": ["https://canton.foundation/validators/", "https://github.com/nodeinfra/canton-tta", "https://nodeinfra.com/services/rollup"], "projects": [{"notes": "", "name": "Tokenized deposit demo", "check": "", "description": "", "timeline": "", "stage": "Delivered demo / POC"}, {"notes": "", "name": "Stablecoin demo", "check": "", "description": "", "timeline": "", "stage": "Delivered demo / POC"}, {"notes": "", "name": "MMF tokenization platform", "check": "", "description": "", "timeline": "", "stage": "Delivered demo / POC"}, {"notes": "", "name": "Private synchronizer (NodeSTO)", "check": "", "description": "", "timeline": "", "stage": "Delivered demo / POC"}]}, {"name": "Noders", "kind": "Dev studio", "region": "Global", "tier": "Active", "status": "1 Featured App live; go-daml SDK in production", "typeDetail": "Dev studio + validator / NaaS operator + developer ecosystem (hackathons, incubator)", "regionDetail": "Global", "segmentBasis": "Runs HackCanton hackathons and the AppsFactory incubator for Canton builders; builds go-daml, the open-source Go SDK for Canton, and DamlForge, a Python-syntax contract language for Canton; operates Canton validators and Node-as-a-Service", "roles": "Official Community Tech Partner of the Canton Foundation; Dev Fund grantee: Go SDKs and Python DAZL Contributions for Canton (all milestones completed Oct 2026) and DamlForge, a Pythonic contract language PoC (approved Sep 2026); Canton validator and NaaS operator; organiser of HackCanton (Seasons 1-3 in 2026, Season 4 opens 12 Nov 2026); runs the AppsFactory Accelerator", "firstActivity": "Sep 2025 (started building go-daml, the Go SDK for Canton)", "internalStart": "", "strengths": "Go and Python tooling for Canton; developer funnel from hackathon to accelerator to MainNet; node operations since 2017 across 20+ mainnets", "credibility": "ISO/IEC 27001:2022 certified; go-daml audited by Cure53 (NOD-01); approved Featured Apps built with go-daml own UnitedApp; HackCanton: about 1000 builders from 60 countries", "openQuestions": "", "segments": ["Developer education", "Infrastructure & nodes"], "demos": ["go-daml: Go SDK and code generator for Canton (Ledger API client, type-safe bindings from DAR files)", "DamlForge: Canton contracts written in Python syntax, compiled to readable Daml", "AppsFactory: hackathon, accelerator and app market platform for Canton"], "sources": ["https://noders.team/", "https://appsfactory.cc/", "https://github.com/noders-team/go-daml", "https://github.com/canton-foundation/canton-dev-fund/pull/38", "https://github.com/canton-foundation/canton-dev-fund/issues/274", "https://github.com/noders-team/damlforge", "https://github.com/canton-foundation/canton-dev-fund/pull/629"], "projects": [{"notes": "", "name": "go-daml SDK", "check": "", "description": "Open-source Go SDK and code generator for Canton, used in production by approved Featured Apps; audited by Cure53", "timeline": "Dev Fund grant completed Oct 2026", "stage": "Live / Mainnet"}, {"notes": "", "name": "UnitedApp (AppsFactory)", "check": "", "description": "Noders' approved Featured App, built on go-daml", "timeline": "", "stage": "Live / Mainnet"}, {"notes": "", "name": "HackCanton and AppsFactory Accelerator", "check": "", "description": "Hackathon-driven incubator for Canton apps: three hackathon seasons, accelerator cohorts, app market", "timeline": "Season 4 opens 12 Nov 2026", "stage": "Live / Mainnet"}, {"notes": "", "name": "DamlForge", "check": "", "description": "Dev Fund grant: Python-syntax contract language that compiles to readable Daml; open source, published on PyPI", "timeline": "Sep–Oct 2026", "stage": "Delivered demo / POC"}]}, {"name": "o1 Labs", "kind": "Dev studio", "region": "Europe", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "Europe", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "Obsidian Systems", "kind": "Dev studio", "region": "Americas", "tier": "Core", "status": "Deployed on Mainnet", "typeDetail": "Dev studio + node operator", "regionDetail": "USA / Global", "segmentBasis": "MainNet builds for DTCC and iCapital; approved NaaS provider", "roles": "Super Validator; Premier Foundation member; partner Ryan Trinkle sits on the CF board (chairs Audit & Finance); approved NaaS validator provider; Community Tech Partner Program member; Dev Fund-funded Daml 3 developer certification", "firstActivity": "Founding-era Premier member and SV (exact start not recorded)", "internalStart": "", "strengths": "Functional-programming depth (Daml is Haskell-based); consulting plus node hosting; developer certification", "credibility": "Co-founder known for Reflex FRP; board seats at Haskell Foundation and NixOS Foundation", "openQuestions": "Confirm scope and go-live dates for DTCC and iCapital work", "segments": ["Institutional", "Infrastructure & nodes"], "demos": [], "sources": ["https://canton.foundation/about-the-foundation/", "https://canton.foundation/validators/"], "projects": [{"notes": "", "name": "DTCC", "check": "", "description": "", "timeline": "", "stage": "Live / Mainnet"}, {"notes": "", "name": "iCapital", "check": "", "description": "", "timeline": "", "stage": "Live / Mainnet"}]}, {"name": "PixelPlex", "kind": "Dev studio", "region": "APAC", "tier": "Active", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "APAC (per sheet); global", "segmentBasis": "Wallets, dApp SDK and indexer (self-reported)", "roles": "General Foundation member (logo ~May 2026); says it built the Loop wallet, a KYC platform, CC View indexer and Console dApp SDK; offers Daml audits", "firstActivity": "~May 2026 (Foundation membership, proxy)", "internalStart": "", "strengths": "Wallets, dApp SDKs, indexers, Daml audits", "credibility": "17+ years in software; Clutch reviews; TON and Hedera partner", "openQuestions": "Loop is listed as a 5North product; confirm PixelPlex's role (likely built it for 5North)", "segments": ["DeFi & retail"], "demos": [], "sources": ["https://pixelplex.io/services/canton-network-exchange-development-company/", "https://canton.foundation/about-the-foundation/"], "projects": []}, {"name": "Qasara", "kind": "Dev studio", "region": "APAC", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "India", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "Reverion", "kind": "Dev studio", "region": "APAC", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "Philippines", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "SFXDX", "kind": "Dev studio", "region": "MENA", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "Dubai (Russian)", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "Tago Capital", "kind": "Dev studio", "region": "APAC", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "APAC", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "Tenzro", "kind": "Dev studio", "region": "Not recorded", "tier": "Active", "status": "2 on MainNet (per sheet)", "typeDetail": "Dev studio / AI infra", "regionDetail": "", "segmentBasis": "AI trading and RWA apps; not a Foundation member", "roles": "Not found in Foundation member, SV or NaaS lists. Publishes a Canton adapter (JSON Ledger API v2), Canton MCP server, and a wallet with Canton/Daml support on its own multi-VM chain", "firstActivity": "Not determinable from public sources", "internalStart": "", "strengths": "AI agents, multi-chain settlement, Canton tooling", "credibility": "Runs its own L1 (Tenzro Network, TNZO token)", "openQuestions": "Stage vs notes conflict on Boli/Rivier; verify on Scan; not a Foundation member", "segments": ["DeFi & retail"], "demos": [], "sources": ["https://www.tenzro.com/docs/canton", "https://github.com/tenzro/tenzro-wallet"], "projects": [{"notes": "", "name": "Boli Platform (RWA)", "check": "stage says Mainnet but note says 'Preparing mainnet deployment'. Verify.", "description": "Real World Asset tokenization platform", "timeline": "Q1 2026", "stage": "Live / Mainnet"}, {"notes": "", "name": "Rivier Platform (AI Trading)", "check": "stage says Mainnet but note says 'Preparing mainnet deployment'. Verify.", "description": "Agentic / AI-powered trading platform", "timeline": "Q1 2026", "stage": "Live / Mainnet"}]}, {"name": "VacuumLabs", "kind": "Dev studio", "region": "Not recorded", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "Varmeta", "kind": "Dev studio", "region": "APAC", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "Vietnam", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}, {"name": "WaveBridge", "kind": "SI", "region": "APAC", "tier": "Active", "status": "Building Pado", "typeDetail": "Regulated digital asset infra", "regionDetail": "South Korea", "segmentBasis": "KoFIU-registered VASP; MOU with KB Securities and Canton Foundation", "roles": "Three-way MOU with KB Securities and Canton Foundation (4 Jun 2026); CF presenting with KB Securities at WaveBridge's Bridge Seoul (1 Oct 2026)", "firstActivity": "Jun 2026 (KB Securities / CF MOU)", "internalStart": "", "strengths": "Institutional custody, OTC and settlement; stablecoin custody across multiple currencies", "credibility": "KoFIU-registered VASP; EU VASP in Lithuania; CNBC/Statista 2026 top fintech (only Korean digital-asset pick)", "openQuestions": "What is Pado, and what stage is it at?", "segments": ["Institutional"], "demos": [], "sources": ["https://www.upi.com/Top_News/World-News/2026/06/05/KB-Securities-partners-with-Canton-Foundation-Wavebridge/3531780676754/", "https://www.tokenpost.com/news/business/22300", "https://en.bloomingbit.io/feed/news/120809"], "projects": [{"notes": "", "name": "Pado", "check": "", "description": "", "timeline": "", "stage": "Building"}]}, {"name": "Woof", "kind": "Dev studio", "region": "Europe", "tier": "Pipeline", "status": "Not engaged in sheet", "typeDetail": "Dev studio", "regionDetail": "EMEA", "segmentBasis": "", "roles": "", "firstActivity": "", "internalStart": "", "strengths": "", "credibility": "", "openQuestions": "Research Canton activity", "segments": [], "demos": [], "sources": [], "projects": []}]};
+window.SI_DIRECTORY = {"updated": "", "orgs": []};
 /* DATA-END */
 </script>
+
 <script>
 (function () {
   "use strict";
-  const DATA = window.SI_DIRECTORY;
+  const DATA = window.SI_DIRECTORY, CFG = window.SI_CONFIG;
   const $ = id => document.getElementById(id);
-  const CFG = window.SI_CONFIG;
-  const slugOf = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-  const gh = {
-    orgsFolder: () => `https://github.com/${CFG.repo}/tree/${CFG.branch}/orgs`,
-    editOrg: name => `https://github.com/${CFG.repo}/edit/${CFG.branch}/orgs/${slugOf(name)}.json`,
-    report: name => {
-      const title = name ? `Problem with ${name}` : "Problem with the partner directory";
-      const body = (name ? `Organisation: ${name}\n\n` : "") +
-        "What is wrong or missing:\n\n\nCorrect information, with a source link if you have one:\n\n";
-      return `https://github.com/${CFG.repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-    },
-  };
-  document.getElementById("nav-edit").href = gh.orgsFolder();
-  document.getElementById("nav-report").href = gh.report();  
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const slugOf = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const gh = {
+    folder: () => `https://github.com/${CFG.repo}/tree/${CFG.branch}/orgs`,
+    edit: n => `https://github.com/${CFG.repo}/edit/${CFG.branch}/orgs/${slugOf(n)}.json`,
+    report: n => `https://github.com/${CFG.repo}/issues/new?title=${encodeURIComponent(n ? `Problem with ${n}` : "Problem with the partner directory")}&body=${encodeURIComponent((n ? `Organisation: ${n}\n\n` : "") + "What is wrong or missing:\n\n\nCorrect information, with a source link if you have one:\n\n")}`,
+  };
+  $("nav-edit").href = gh.folder(); $("foot-edit").href = gh.folder(); $("nav-report").href = gh.report();
+
   if (!DATA || !Array.isArray(DATA.orgs) || !DATA.orgs.length) {
-    $("results").innerHTML = '<li class="empty">No data in this file yet. Run python3 build.py to add the organisations from orgs/.</li>';
+    $("results").innerHTML = '<div class="empty">No data in this file yet. Run python3 build.py to add the organisations from orgs/.</div>';
     return;
   }
-  const STAGES = ["Local / design only", "Building", "Testnet", "Delivered demo / POC", "Live / Mainnet"];
+
+  // Only work underway or done is shown. Talks and scoping are confidential and never listed.
+  const STAGES = ["Local / Designed", "Building", "Testnet", "Delivered demo / POC", "Live / Mainnet"];
   const STATIONS = [
-    { label: "Building", stages: ["Local / design only", "Building", "Testnet"] },
+    { label: "Building", stages: ["Local / Designed", "Building", "Testnet"] },
     { label: "Delivered", stages: ["Delivered demo / POC"] },
     { label: "Live", stages: ["Live / Mainnet"] },
-  ]; const STAGE_SHORT = { "Local / design only": "Design", "Building": "Building", "Testnet": "TestNet", "Delivered demo / POC": "Delivered", "Live / Mainnet": "Live" };
+  ];
+  const STAGE_SHORT = { "Local / Designed": "Design", "Building": "Building", "Testnet": "TestNet", "Delivered demo / POC": "Delivered", "Live / Mainnet": "Live" };
   const TIERS = ["Core", "Active", "Early", "Pipeline"];
   const SEGMENTS = ["Institutional", "DeFi & retail", "Infrastructure & nodes", "Developer education"];
   const SEG_CLASS = { "Institutional": "Institutional", "DeFi & retail": "DeFi", "Infrastructure & nodes": "Infra", "Developer education": "Edu" };
   const PROOF = ["In production", "Delivered", "In progress", "No tracked work"];
   const REGIONS = ["APAC", "Americas", "Europe", "MENA", "Global", "Not recorded"];
   const KINDS = ["SI", "Dev studio"];
-  function proofOf(o) {
+
+  DATA.orgs.forEach(o => { o.projects = (o.projects || []).filter(p => STAGES.includes(p.stage)); });
+  const proofOf = o => {
     const s = new Set(o.projects.map(p => p.stage));
     if (s.has("Live / Mainnet")) return "In production";
     if (s.has("Delivered demo / POC")) return "Delivered";
-    if (["Testnet", "Building", "Local / design only"].some(x => s.has(x))) return "In progress";
+    if (["Testnet", "Building", "Local / Designed"].some(x => s.has(x))) return "In progress";
     return "No tracked work";
-  } 
-  DATA.orgs.forEach(o => { o.projects = o.projects.filter(p => STAGES.includes(p.stage)); });
+  };
+  const initials = n => n.replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
   const orgs = DATA.orgs.map(o => {
     const counts = STATIONS.map(st => o.projects.filter(p => st.stages.includes(p.stage)).length);
-    let reach = -1;
-    counts.forEach((n, i) => { if (n) reach = i; });
-    const shipped = counts[1] + counts[2];
+    let reach = -1; counts.forEach((n, i) => { if (n) reach = i; });
     const proof = proofOf(o);
+    const demos = Array.isArray(o.demos) ? o.demos : [];
     return Object.assign({}, o, {
-      counts, reach, shipped, proof,
+      counts, reach, proof, demos, shipped: counts[1] + counts[2],
       institutionReady: o.segments.includes("Institutional") && (proof === "In production" || proof === "Delivered"),
-      needsOnboarding: /onboarding/i.test(o.status),
+      needsOnboarding: /onboarding/i.test(o.status || ""),
       unresearched: !o.roles,
-      demos: Array.isArray(o.demos) ? o.demos : [],      
-      haystack: [o.name, o.typeDetail, o.regionDetail, o.roles, o.strengths, o.credibility, o.segments.join(" "),
-        ...(o.demos || []), ...o.projects.map(p => `${p.name} ${p.description}`)].join(" ").toLowerCase(),
+      desc: o.strengths || o.segmentBasis || o.typeDetail || "",
+      haystack: [o.name, o.typeDetail, o.regionDetail, o.roles, o.strengths, o.credibility, o.segmentBasis, o.segments.join(" "),
+        ...demos, ...o.projects.map(p => `${p.name} ${p.description}`)].join(" ").toLowerCase(),
     });
-  });  const VIEWS = [
-    { id: "all", label: "All", test: () => true },
+  });
+
+  const VIEWS = [
+    { id: "all", label: "All partners", test: () => true },
     { id: "ready", label: "Institution-ready", test: o => o.institutionReady },
+    { id: "live", label: "Live on MainNet", test: o => o.counts[2] > 0 },
+    { id: "demos", label: "Can demo", test: o => o.demos.length > 0 },
     { id: "onboarding", label: "Need onboarding", test: o => o.needsOnboarding },
     { id: "unresearched", label: "Not yet researched", test: o => o.unresearched },
   ];
-  const SETS = ["kind", "segment", "proof", "region"];
-  const state = { view: "all", q: "", sort: "proof", kind: new Set(), segment: new Set(), proof: new Set(), region: new Set() };
+
+  const SETS = ["kind", "segment", "proof"];
+  const state = { view: "all", q: "", sort: "proof", region: "", kind: new Set(), segment: new Set(), proof: new Set(),
+                  mode: "ai", ai: null /* { names: [...], reasons: {name: reason} } when an AI shortlist is applied */ };
   let currentOrg = null, lastFocus = null;
+
   function readHash() {
     const h = new URLSearchParams(location.hash.slice(1));
     state.view = VIEWS.some(v => v.id === h.get("view")) ? h.get("view") : "all";
     state.q = h.get("q") || "";
     state.sort = h.get("sort") === "name" ? "name" : "proof";
+    state.region = REGIONS.includes(h.get("region")) ? h.get("region") : "";
     SETS.forEach(k => { state[k] = new Set((h.get(k) || "").split("|").filter(Boolean)); });
     return h.get("org");
-  } function writeHash() {
+  }
+  function writeHash() {
     const h = new URLSearchParams();
     if (state.view !== "all") h.set("view", state.view);
     if (state.q) h.set("q", state.q);
     if (state.sort !== "proof") h.set("sort", state.sort);
+    if (state.region) h.set("region", state.region);
     SETS.forEach(k => { if (state[k].size) h.set(k, [...state[k]].join("|")); });
     if (currentOrg) h.set("org", currentOrg);
     const s = h.toString();
     history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
-  }  function matches(o, skip) {
+  }
+
+  function matches(o, skip) {
     const view = VIEWS.find(v => v.id === state.view);
     const q = state.q.trim().toLowerCase();
-    return view.test(o) &&
+    return (skip === "view" || view.test(o)) &&
       (!q || q.split(/\s+/).every(t => o.haystack.includes(t))) &&
+      (!state.region || o.region === state.region) &&
       (skip === "kind" || !state.kind.size || state.kind.has(o.kind)) &&
       (skip === "segment" || !state.segment.size || o.segments.some(s => state.segment.has(s))) &&
       (skip === "proof" || !state.proof.size || state.proof.has(o.proof)) &&
-      (skip === "region" || !state.region.size || state.region.has(o.region));
+      (!state.ai || state.ai.names.includes(o.name));
   }
   function filtered() {
     const byName = (a, b) => a.name.localeCompare(b.name);
     const byProof = (a, b) => PROOF.indexOf(a.proof) - PROOF.indexOf(b.proof) || b.shipped - a.shipped ||
       TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || byName(a, b);
-    return orgs.filter(o => matches(o)).sort(state.sort === "name" ? byName : byProof);
+    const byAI = (a, b) => state.ai.names.indexOf(a.name) - state.ai.names.indexOf(b.name);
+    return orgs.filter(o => matches(o)).sort(state.ai ? byAI : state.sort === "name" ? byName : byProof);
   }
-  function renderSummary() {
-    $("updated").textContent = DATA.updated ? `Updated ${DATA.updated}` : "";
-  }  function optionList(id, key, values, type = "checkbox") {
-    const el = $(id);
-    const legend = el.querySelector("legend").outerHTML;
-    el.innerHTML = legend + values.map(v => {
-      const n = key === "sort" ? "" : orgs.filter(o => matches(o, key) && (
-        key === "segment" ? o.segments.includes(v) : o[key] === v)).length;
-      const checked = key === "sort" ? state.sort === v.toLowerCase().split(" ")[0] : state[key].has(v);
-      const val = key === "sort" ? v.toLowerCase().split(" ")[0] : v;
-      return `<label class="opt"><input type="${type}" name="${key}" value="${esc(val)}" ${checked ? "checked" : ""}>` +
-        `<span>${esc(v)}</span><span class="n">${n}</span></label>`;
-    }).join("");
-  }
-  function renderFilters() {
-    optionList("f-kind", "kind", KINDS);
-    optionList("f-segment", "segment", SEGMENTS);
-    optionList("f-proof", "proof", PROOF);
-    optionList("f-region", "region", REGIONS);
-    optionList("f-sort", "sort", ["Proof of work", "Name"], "radio");
+
+  function renderStats() {
+    $("updated").textContent = DATA.updated ? `Updated ${DATA.updated}.` : "";
   }
   function renderViews() {
     $("views").innerHTML = VIEWS.map(v =>
-      `<button type="button" data-view="${v.id}" aria-pressed="${state.view === v.id}">${esc(v.label)}<span class="n">${orgs.filter(v.test).length}</span></button>`
-    ).join("");
+      `<button type="button" data-view="${v.id}" aria-pressed="${state.view === v.id}">${esc(v.label)}<span class="n">${orgs.filter(o => v.test(o)).length}</span></button>`).join("");
+  }
+  function pillGroup(id, key, values) {
+    $(id).innerHTML = values.map(v =>
+      `<button type="button" class="pill" data-key="${key}" data-value="${esc(v)}" aria-pressed="${state[key].has(v)}">${esc(v)}</button>`).join("");
+  }
+  function renderFilters() {
+    pillGroup("f-kind", "kind", KINDS);
+    pillGroup("f-proof", "proof", PROOF.slice(0, 3));
+    pillGroup("f-segment", "segment", SEGMENTS);
+    $("f-region").innerHTML = `<option value="">All regions</option>` + REGIONS.map(r => `<option ${state.region === r ? "selected" : ""}>${esc(r)}</option>`).join("");
+    $("f-sort").value = state.sort;
+  }
+
+  function markHTML(o) {
+    return `<span class="mark" aria-hidden="true">${o.logo ? `<img src="${esc(o.logo)}" alt="">` : esc(initials(o.name))}</span>`;
+  }
+  function badgeHTML(o) {
+    if (o.proof === "In production") return `<span class="badge live">${o.counts[2]} live</span>`;
+    if (o.proof === "Delivered") return `<span class="badge delivered">Delivered</span>`;
+    if (o.proof === "In progress") return `<span class="badge progress">Building</span>`;
+    return "";
   }
   function railHTML(o) {
-    const label = STATIONS.map((s, i) => `${s.label} ${o.counts[i]}`).join(", ");
-    return `<span class="rail" style="--reach:${Math.max(o.reach, 0)}" role="img" aria-label="Projects by stage: ${esc(label)}">` +
+    return `<div class="rail" style="--reach:${Math.max(o.reach, 0)}" role="img" aria-label="${esc(STATIONS.map((s, i) => `${s.label} ${o.counts[i]}`).join(", "))}">` +
       STATIONS.map((s, i) => {
         const n = o.counts[i];
         const cls = n ? (i === STATIONS.length - 1 ? "st on live" : "st on") : "st";
-        return `<span class="${cls}"><i></i><b>${n || ""}</b><em>${s.label}</em></span>`;
-      }).join("") + `</span>`;
+        return `<span class="${cls}"><i></i><em>${n ? `<b>${n}</b>` : ""}${s.label}</em></span>`;
+      }).join("") + `</div>`;
   }
-  function catsHTML(o) {
-    if (!o.segments.length) return `<span class="cats"><span class="cat cat--none">Not classified yet</span></span>`;
-    return `<span class="cats">${o.segments.map(s => `<span class="cat cat--${SEG_CLASS[s]}">${esc(s)}</span>`).join("")}</span>`;
+  function tagsHTML(o) {
+    const t = o.segments.map(s => `<span class="tag ${SEG_CLASS[s]}">${esc(s)}</span>`);
+    if (o.demos.length) t.push(`<span class="tag demo">Can demo</span>`);
+    return t.length ? `<div class="tags">${t.join("")}</div>` : "";
   }
   function renderList() {
     const list = filtered();
-    $("count").textContent = list.length === orgs.length ? plural(orgs.length, "organisation", "organisations")
-      : `${list.length} of ${orgs.length} organisations`;
-    $("empty").hidden = list.length > 0;
-    $("results").innerHTML = list.map(o => `
-      <li><button type="button" class="row" data-org="${esc(o.name)}" aria-haspopup="dialog">
-        <span><span class="org__name">${esc(o.name)}</span>
-          <span class="org__meta">${esc(o.kind)}${o.region === "Not recorded" ? "" : ", " + esc(o.regionDetail || o.region)}</span>
-          ${o.demos.length ? `<span class="demo-flag">Can demo ${plural(o.demos.length, "solution", "solutions")}</span>` : ""}</span>
-        ${catsHTML(o)}
-        ${railHTML(o)}
-      </button></li>`).join("");
+    $("ai-clear").hidden = !state.ai;
+    $("count").textContent = state.ai ? `AI shortlist: ${plural(list.length, "partner", "partners")}`
+      : list.length === orgs.length ? plural(orgs.length, "partner", "partners") : `${list.length} of ${orgs.length} partners`;
+    if (!list.length) {
+      $("results").innerHTML = `<div class="empty">No partner matches these filters.<br><button type="button" data-reset>Clear filters</button></div>`;
+      return;
+    }
+    $("results").innerHTML = list.map(o => {
+      const where = [o.kind, o.region === "Not recorded" ? "" : (o.regionDetail || o.region)].filter(Boolean).join(", ");
+      return `<article class="card">
+        <div class="card-top">${markHTML(o)}
+          <div class="card-id"><div class="card-name">${esc(o.name)}</div><div class="card-maker">${esc(where)}</div></div>
+          ${badgeHTML(o)}</div>
+        ${state.ai && state.ai.reasons[o.name] ? `<p class="card-why"><b>Why it fits:</b> ${esc(state.ai.reasons[o.name])}</p>` : ""}
+        ${o.desc ? `<p class="card-desc">${esc(o.desc)}</p>` : ""}
+        ${tagsHTML(o)}
+        ${o.projects.length ? railHTML(o) : ""}
+        <div class="card-foot"><button type="button" class="link" data-org="${esc(o.name)}">View profile →</button>
+          <span class="meta">${o.projects.length ? plural(o.projects.length, "project", "projects") : "No tracked work yet"}</span></div>
+      </article>`;
+    }).join("");
   }
-  function render() {
-    renderViews();
-    renderFilters();
-    renderList();
-    writeHash();
-  }
-  function sec(title, body) { return body ? `<section class="d-sec"><h3>${esc(title)}</h3>${body}</section>` : ""; }
-  function txt(t) { return t ? `<p>${esc(t)}</p>` : ""; }
+  function render() { renderViews(); renderFilters(); renderList(); writeHash(); }
+
+  // Profile
+  const sec = (t, b) => b ? `<section class="sec"><h3>${esc(t)}</h3>${b}</section>` : "";
+  const txt = t => t ? `<p>${esc(t)}</p>` : "";
   function projectsHTML(o) {
     if (!o.projects.length) return `<p class="soft">No projects logged yet.</p>`;
-    const sorted = [...o.projects].sort((a, b) => STAGES.indexOf(b.stage) - STAGES.indexOf(a.stage));
-    return `<ul class="proj-list">${sorted.map(p => {
+    return `<ul class="projects">${[...o.projects].sort((a, b) => STAGES.indexOf(b.stage) - STAGES.indexOf(a.stage)).map(p => {
       const more = [p.description, p.timeline && `Timeline: ${p.timeline}`, p.notes].filter(Boolean).join(". ");
-      return `<li><span class="proj-stage${p.stage === "Live / Mainnet" ? " live" : ""}">${esc(STAGE_SHORT[p.stage] || p.stage)}</span>
-        <div><div class="proj-name">${esc(p.name)}</div>${more ? `<div class="proj-more">${esc(more)}</div>` : ""}
-        ${p.check ? `<div class="check">To verify: ${esc(p.check)}</div>` : ""}</div></li>`;
+      return `<li><span class="stage${p.stage === "Live / Mainnet" ? " live" : ""}">${esc(STAGE_SHORT[p.stage])}</span>
+        <div><div class="pj-name">${esc(p.name)}</div>${more ? `<div class="pj-more">${esc(more)}</div>` : ""}${p.check ? `<div class="check">To verify: ${esc(p.check)}</div>` : ""}</div></li>`;
     }).join("")}</ul>`;
-  } function openOrg(name, opener) {
+  }
+  function openOrg(name, opener) {
     const o = orgs.find(x => x.name === name);
     if (!o) return;
-    currentOrg = o.name;
-    lastFocus = opener || document.activeElement;
+    currentOrg = o.name; lastFocus = opener || document.activeElement;
     const where = [o.typeDetail || o.kind, o.region === "Not recorded" ? "" : (o.regionDetail || o.region)].filter(Boolean).join(", ");
     $("drawer-body").innerHTML = `
-      <p class="d-kicker">${esc(where)}</p>
-      <h2 class="d-title" id="d-title">${esc(o.name)}</h2>
-      <p class="d-status">${esc(o.status)}</p>
-      <dl class="d-facts glass">
+      <div class="p-top">${markHTML(o)}<div><div class="p-kicker">${esc(where)}</div><h2 class="p-name" id="p-name">${esc(o.name)}</h2></div></div>
+      ${o.status ? `<p class="p-status">${esc(o.status)}</p>` : ""}
+      <dl class="facts">
         <div><dt>Proof of work</dt><dd>${esc(o.proof)}</dd></div>
         <div><dt>Institution-ready</dt><dd>${o.institutionReady ? "Yes" : "Not yet"}</dd></div>
         <div><dt>Tier</dt><dd>${esc(o.tier)}</dd></div>
       </dl>
-      <div class="d-rail glass">${railHTML(o)}</div>
-      ${o.demos.length ? sec("Can demo on Canton", `<ul class="demos">${o.demos.map(d => `<li>${esc(d)}</li>`).join("")}</ul>`) : ""}      
+      ${o.projects.length ? `<div class="p-rail">${railHTML(o)}</div>` : ""}
+      ${o.demos.length ? sec("Can demo on Canton", `<ul class="demos">${o.demos.map(d => `<li>${esc(d)}</li>`).join("")}</ul>`) : ""}
       ${sec("Work on Canton", projectsHTML(o))}
       ${sec("Client category", `<p>${esc(o.segments.join(", ") || "Not classified yet")}</p>${o.segmentBasis ? `<p class="soft">${esc(o.segmentBasis)}</p>` : ""}`)}
       ${sec("Role in the Canton ecosystem", o.roles ? txt(o.roles) : `<p class="soft">Not researched yet.</p>`)}
@@ -703,72 +705,153 @@ window.SI_DIRECTORY = {"updated": "2026-10-30", "orgs": [{"name": "5North", "kin
         (o.firstActivity ? `<p class="soft">First public Canton activity: ${esc(o.firstActivity)}.</p>` : ""))}
       ${sec("Open questions", txt(o.openQuestions))}
       ${sec("Sources", o.sources.length ? `<ul class="sources">${o.sources.map(u =>
-        `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a></li>`).join("")}</ul>` : `<p class="soft">No public sources yet.</p>`)}
-      <div class="d-actions">
-        <a class="btn btn--sm" href="${esc(gh.editOrg(o.name))}" target="_blank" rel="noopener">Edit this profile</a>
-        <a class="btn btn--sm" href="${esc(gh.report(o.name))}" target="_blank" rel="noopener">Report a problem</a>
-      </div>        
-    `;
-    $("drawer").hidden = false;
-    $("scrim").hidden = false;
+        `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a></li>`).join("")}</ul>` : `<p class="soft">No public sources yet.</p>`)}`;
+    $("p-actions").innerHTML =
+      `<a class="btn primary" href="${esc(gh.edit(o.name))}" target="_blank" rel="noopener">Edit this profile</a>` +
+      `<a class="btn" href="${esc(gh.report(o.name))}" target="_blank" rel="noopener">Report a problem</a>`;
+    $("drawer").hidden = false; $("scrim").hidden = false;
     document.body.style.overflow = "hidden";
-    $("drawer").scrollTop = 0;
-    $("close").focus();
+    $("drawer-body").scrollTop = 0; $("close").focus();
     writeHash();
   }
   function closeOrg() {
-    $("drawer").hidden = true;
-    $("scrim").hidden = true;
-    document.body.style.overflow = "";
-    currentOrg = null;
-    writeHash();
+    $("drawer").hidden = true; $("scrim").hidden = true;
+    document.body.style.overflow = ""; currentOrg = null; writeHash();
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
-  }  function exportCSV() {
-    const cols = [
-      ["Organisation", o => o.name], ["Type", o => o.kind], ["Region", o => o.regionDetail || o.region],
-      ["Client category", o => o.segments.join("; ")], ["Proof of work", o => o.proof],
-      ["Institution-ready", o => o.institutionReady ? "Yes" : "No"], ["Projects live or delivered", o => o.shipped],
-      ["Projects logged", o => o.projects.length], ["Tier", o => o.tier], ["Engagement status", o => o.status],
-      ["Canton ecosystem roles", o => o.roles], ["Strengths", o => o.strengths], ["Credibility", o => o.credibility],
-      ["Open questions", o => o.openQuestions], ["Sources", o => o.sources.join(" ")],
-    ];
+  }
+
+  function exportCSV() {
+    const cols = [["Organisation", o => o.name], ["Type", o => o.kind], ["Region", o => o.regionDetail || o.region],
+      ["Client category", o => o.segments.join("; ")], ["Proof of work", o => o.proof], ["Institution-ready", o => o.institutionReady ? "Yes" : "No"],
+      ["Projects live or delivered", o => o.shipped], ["Projects logged", o => o.projects.length], ["Demos", o => o.demos.join("; ")],
+      ["Tier", o => o.tier], ["Engagement status", o => o.status], ["Canton ecosystem roles", o => o.roles], ["Strengths", o => o.strengths],
+      ["Credibility", o => o.credibility], ["Open questions", o => o.openQuestions], ["Sources", o => o.sources.join(" ")]];
     const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const lines = [cols.map(c => q(c[0])).join(",")].concat(filtered().map(o => cols.map(c => q(c[1](o))).join(",")));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
-    a.download = `canton-si-directory-${state.view}-${DATA.updated || "export"}.csv`;
-    document.body.appendChild(a);
-    a.click();
+    a.download = `canton-partners-${state.view}-${DATA.updated || "export"}.csv`;
+    document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
-  }  $("views").addEventListener("click", e => {
+  }
+
+  function resetAll() {
+    Object.assign(state, { view: "all", q: "", sort: "proof", region: "", ai: null });
+    SETS.forEach(k => state[k].clear()); $("q").value = ""; render();
+  }
+  $("views").addEventListener("click", e => {
     const b = e.target.closest("button[data-view]");
     if (b) { state.view = b.dataset.view; render(); }
   });
-  $("side-inner").addEventListener("change", e => {
-    const i = e.target;
-    if (i.name === "sort") state.sort = i.value;
-    else if (SETS.includes(i.name)) i.checked ? state[i.name].add(i.value) : state[i.name].delete(i.value);
-    else return;
+  document.querySelector(".toolbar").addEventListener("click", e => {
+    const b = e.target.closest(".pill[data-key]");
+    if (!b) return;
+    const set = state[b.dataset.key];
+    set.has(b.dataset.value) ? set.delete(b.dataset.value) : set.add(b.dataset.value);
     render();
   });
+  $("f-region").addEventListener("change", e => { state.region = e.target.value; render(); });
+  $("f-sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+  $("reset").addEventListener("click", resetAll);
   let t;
-  $("q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value; render(); }, 120); });
-  $("reset").addEventListener("click", () => {
-    Object.assign(state, { view: "all", q: "", sort: "proof" });
-    SETS.forEach(k => state[k].clear());
-    $("q").value = "";
+  // Keyword mode filters as you type. Ask AI mode waits for Enter or the Ask button.
+  $("q").addEventListener("input", e => {
+    if (state.mode !== "search") return;
+    clearTimeout(t); t = setTimeout(() => { state.q = e.target.value; render(); }, 120);
+  });
+  const PLACEHOLDER = {
+    ai: "Ask, e.g. Who can build tokenized deposits for a bank in Korea?",
+    search: "Search by partner, client, capability or project, e.g. custody, tokenized deposits",
+  };
+  function setMode(mode) {
+    state.mode = mode;
+    document.querySelectorAll(".mode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+    $("q").placeholder = PLACEHOLDER[mode];
+    $("ask-btn").textContent = mode === "ai" ? "Ask" : "Search";
+    $("ai-examples").hidden = mode !== "ai";
+    if (mode === "ai") { state.q = ""; } else { $("ai-out").hidden = true; state.q = $("q").value.trim(); }
     render();
+    $("q").focus();
+  }
+  document.querySelector(".mode").addEventListener("click", e => {
+    const b = e.target.closest("button[data-mode]");
+    if (b && b.dataset.mode !== state.mode) setMode(b.dataset.mode);
   });
-  $("export").addEventListener("click", exportCSV);
-  $("nav-export").addEventListener("click", exportCSV);
-  $("filters-toggle").addEventListener("click", e => {
-    const open = $("side").classList.toggle("open");
-    e.currentTarget.setAttribute("aria-expanded", open);
+  $("ai-examples").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    $("q").value = b.textContent;
+    askAI(b.textContent);
   });
-  $("results").addEventListener("click", e => {
-    const b = e.target.closest(".row");
+  $("ask-form").addEventListener("submit", e => {
+    e.preventDefault();
+    if (state.mode === "ai") askAI($("q").value.trim());
+    else $("directory").scrollIntoView({ behavior: "smooth" });
+  });
+  $("ai-clear").addEventListener("click", () => { state.ai = null; render(); });
+
+  let lastAnswer = null;
+  async function askAI(question) {
+    const out = $("ai-out");
+    if (question.length < 3) { $("q").focus(); return; }
+    out.hidden = false;
+    if (location.protocol === "file:") {
+      out.innerHTML = `<p class="ai-error">AI search runs on the deployed site (it needs the server function). Use Keyword search when opening this file locally.</p>`;
+      return;
+    }
+    $("ask-btn").disabled = true;
+    out.innerHTML = `<div class="ai-thinking"><span class="dots"><i></i><i></i><i></i></span>Finding the best-fit partners…</div>`;
+    try {
+      const res = await fetch("/api/partner-search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.error) throw new Error(data.error || `Request failed (${res.status})`);
+      lastAnswer = data;
+      renderAnswer(data);
+    } catch (err) {
+      out.innerHTML = `<p class="ai-error">${esc(err.message || "Something went wrong. Try again.")}</p>`;
+    } finally {
+      $("ask-btn").disabled = false;
+    }
+  }
+  function renderAnswer(data) {
+    const out = $("ai-out");
+    const found = (data.matches || []).filter(m => orgs.some(o => o.name === m.name));
+    if (!found.length) {
+      out.innerHTML = `<p class="ai-note">${esc(data.note || "No partner in the directory clearly fits that. Try different wording, or browse the directory below.")}</p>`;
+      return;
+    }
+    out.innerHTML = `
+      <div class="ai-head"><h3>Suggested partners</h3></div>
+      <ol class="ai-list">${found.map((m, i) => `
+        <li><span class="rank">${i + 1}</span>
+          <div><div class="who">${esc(m.name)}</div><div class="why">${esc(m.reason)}</div></div>
+          <button type="button" class="open" data-org="${esc(m.name)}">View profile →</button></li>`).join("")}</ol>
+      ${data.note ? `<p class="ai-note">${esc(data.note)}</p>` : ""}
+      <div class="ai-actions">
+        <button type="button" class="show" id="ai-show">Show these in the directory</button>
+        <span class="ai-disclaimer">AI suggestions can be wrong. Check the profile before making an introduction.</span>
+      </div>`;
+    out.querySelector("#ai-show").addEventListener("click", () => {
+      state.ai = { names: found.map(m => m.name), reasons: Object.fromEntries(found.map(m => [m.name, m.reason])) };
+      state.view = "all"; state.q = "";
+      render();
+      $("directory").scrollIntoView({ behavior: "smooth" });
+    });
+  }
+  $("ai-out").addEventListener("click", e => {
+    const b = e.target.closest("[data-org]");
     if (b) openOrg(b.dataset.org, b);
   });
+  $("results").addEventListener("click", e => {
+    if (e.target.closest("[data-reset]")) return resetAll();
+    const b = e.target.closest("[data-org]");
+    if (b) openOrg(b.dataset.org, b);
+  });
+  $("export").addEventListener("click", exportCSV);
   $("close").addEventListener("click", closeOrg);
   $("scrim").addEventListener("click", closeOrg);
   document.addEventListener("keydown", e => {
@@ -782,33 +865,30 @@ window.SI_DIRECTORY = {"updated": "2026-10-30", "orgs": [{"name": "5North", "kin
     }
   });
   $("open-legend").addEventListener("click", () => $("legend").showModal());
+
   const orgFromHash = readHash();
+  if (state.q) { state.mode = "search"; setTimeout(() => setMode("search"), 0); }
   $("q").value = state.q;
-  renderSummary();
-  render();
+  renderStats(); render();
   if (orgFromHash) openOrg(orgFromHash);
 })();
+
+/* Add an organisation: builds the JSON in the browser and opens GitHub's new-file page with it filled in.
+   GitHub won't overwrite an existing file this way, so the form can only add, never change. */
 (function () {
   "use strict";
-  const GITHUB_REPO = window.SI_CONFIG.repo;
-  const GITHUB_BRANCH = window.SI_CONFIG.branch;
-  const STAGES = ["Local / design only", "Building", "Testnet", "Delivered demo / POC", "Live / Mainnet"];
-  const dlg = document.getElementById("add");
-  const form = document.getElementById("add-form");
-  const projects = document.getElementById("add-projects");
-  const errors = document.getElementById("add-errors");
-  const done = document.getElementById("add-done");
-  const fields = document.getElementById("add-fields");
-  const foot = document.getElementById("add-foot");
+  const GITHUB_REPO = window.SI_CONFIG.repo, GITHUB_BRANCH = window.SI_CONFIG.branch;
+  const STAGES = ["Local / Designed", "Building", "Testnet", "Delivered demo / POC", "Live / Mainnet"];
+  const g = id => document.getElementById(id);
+  const dlg = g("add"), form = g("add-form"), projects = g("add-projects"), errors = g("add-errors"),
+        done = g("add-done"), fields = g("add-fields"), foot = g("add-foot");
   const existing = new Set(((window.SI_DIRECTORY || {}).orgs || []).map(o => o.name.trim().toLowerCase()));
   const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   function addProject() {
-    const n = projects.children.length + 1;
     const div = document.createElement("div");
     div.className = "proj";
-    div.innerHTML = `
-      <div class="proj__top"><strong>Project ${n}</strong><button type="button" class="link" data-remove>Remove</button></div>
+    div.innerHTML = `<div class="proj__top"><strong>Project ${projects.children.length + 1}</strong><button type="button" class="link" data-remove>Remove</button></div>
       <div class="grid2">
         <label class="f"><span>Project or client</span><input type="text" data-p="name"></label>
         <label class="f"><span>Stage</span><select data-p="stage"><option value="">Choose</option>${STAGES.map(s => `<option>${s}</option>`).join("")}</select></label>
@@ -823,20 +903,10 @@ window.SI_DIRECTORY = {"updated": "2026-10-30", "orgs": [{"name": "5North", "kin
     e.target.closest(".proj").remove();
     [...projects.children].forEach((p, i) => { p.querySelector("strong").textContent = `Project ${i + 1}`; });
   });
-  document.getElementById("add-project").addEventListener("click", addProject);
-
-  function reset() {
-    form.reset();
-    projects.innerHTML = "";
-    addProject();
-    errors.hidden = true;
-    done.hidden = true;
-    fields.hidden = false;
-    foot.hidden = false;
-  }
-  document.getElementById("open-add").addEventListener("click", () => { reset(); dlg.showModal(); form.elements.name.focus(); });
-  dlg.addEventListener("click", e => { if (e.target.matches("[data-close]")) dlg.close(); });
-
+  g("add-project").addEventListener("click", addProject);
+  function reset() { form.reset(); projects.innerHTML = ""; addProject(); errors.hidden = true; done.hidden = true; fields.hidden = false; foot.hidden = false; }
+  g("open-add").addEventListener("click", () => { reset(); dlg.showModal(); form.elements.name.focus(); });
+  dlg.addEventListener("click", e => { if (e.target.closest("[data-close]")) dlg.close(); });
   function collect() {
     const f = form.elements, v = k => f[k].value.trim(), problems = [];
     const org = { name: v("name"), kind: v("kind") };
@@ -845,8 +915,7 @@ window.SI_DIRECTORY = {"updated": "2026-10-30", "orgs": [{"name": "5North", "kin
     if (v("regionDetail")) org.regionDetail = v("regionDetail");
     org.segments = [...form.querySelectorAll('input[name="segments"]:checked')].map(c => c.value);
     if (v("segmentBasis")) org.segmentBasis = v("segmentBasis");
-    org.tier = v("tier");
-    org.status = v("status");
+    org.tier = v("tier"); org.status = v("status");
     ["roles", "firstActivity", "internalStart", "strengths", "credibility", "openQuestions"].forEach(k => { if (v(k)) org[k] = v(k); });
     org.sources = v("sources").split(/\s+/).filter(Boolean);
     org.projects = [...projects.children].map(p => {
@@ -863,43 +932,30 @@ window.SI_DIRECTORY = {"updated": "2026-10-30", "orgs": [{"name": "5North", "kin
     if (!org.status) problems.push("Add the engagement status.");
     if (org.segments.length && !org.segmentBasis) problems.push("Say why you chose that client category.");
     org.sources.filter(u => !u.startsWith("https://")).forEach(u => problems.push(`Source links must start with https:// (check "${u}").`));
-    org.projects.forEach((p, i) => {
-      if (!p.name) problems.push(`Project ${i + 1} needs a name.`);
-      if (!p.stage) problems.push(`Project ${i + 1} needs a stage.`);
-    });
+    org.projects.forEach((p, i) => { if (!p.name) problems.push(`Project ${i + 1} needs a name.`); if (!p.stage) problems.push(`Project ${i + 1} needs a stage.`); });
     return { org, problems };
-  }  form.addEventListener("submit", e => {
+  }
+  form.addEventListener("submit", e => {
     e.preventDefault();
     const { org, problems } = collect();
     if (problems.length) {
       errors.innerHTML = `Fix these first:<ul>${problems.map(p => `<li>${esc(p)}</li>`).join("")}</ul>`;
-      errors.hidden = false;
-      errors.scrollIntoView({ block: "nearest" });
-      return;
+      errors.hidden = false; errors.scrollIntoView({ block: "nearest" }); return;
     }
-    const file = `${slug(org.name)}.json`;
-    const json = JSON.stringify(org, null, 2) + "\n";
+    const file = `${slug(org.name)}.json`, json = JSON.stringify(org, null, 2) + "\n";
     const url = `https://github.com/${GITHUB_REPO}/new/${GITHUB_BRANCH}?filename=${encodeURIComponent("orgs/" + file)}&value=${encodeURIComponent(json)}`;
-    fields.hidden = true;
-    foot.hidden = true;
-    done.innerHTML = `
-      <h3>${esc(org.name)} is ready to add</h3>
-      <ol>
-        <li>Click <strong>Open GitHub</strong>. The file <code>orgs/${esc(file)}</code> is already filled in.</li>
-        <li>Click <strong>Commit changes</strong> and confirm.</li>
-        <li>The directory updates within a minute or two.</li>
-      </ol>
-      <div class="actions">
-        <a class="btn btn--primary" href="${esc(url)}" target="_blank" rel="noopener">Open GitHub</a>
-        <button type="button" class="btn" id="add-copy">Copy the file</button>
-        <button type="button" class="link" id="add-back">Go back and edit</button>
-      </div>
+    fields.hidden = true; foot.hidden = true;
+    done.innerHTML = `<h3>${esc(org.name)} is ready to add</h3>
+      <ol><li>Click <strong>Open GitHub</strong>. The file <code>orgs/${esc(file)}</code> is already filled in.</li>
+      <li>Click <strong>Commit changes</strong> and open a pull request.</li>
+      <li>Once it's merged, the directory updates within a minute or two.</li></ol>
+      <div class="actions"><a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">Open GitHub</a>
+      <button type="button" class="btn" id="add-copy">Copy the file</button>
+      <button type="button" class="link" id="add-back">Go back and edit</button></div>
       <p class="hint">If GitHub doesn't open with the file filled in, copy it and create orgs/${esc(file)} yourself.</p>
       <pre>${esc(json)}</pre>`;
     done.hidden = false;
-    done.querySelector("#add-copy").addEventListener("click", ev => {
-      navigator.clipboard.writeText(json).then(() => { ev.target.textContent = "Copied"; });
-    });
+    done.querySelector("#add-copy").addEventListener("click", ev => { navigator.clipboard.writeText(json).then(() => { ev.target.textContent = "Copied"; }); });
     done.querySelector("#add-back").addEventListener("click", () => { done.hidden = true; fields.hidden = false; foot.hidden = false; });
   });
 })();
