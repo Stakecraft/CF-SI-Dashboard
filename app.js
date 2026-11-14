@@ -9,8 +9,10 @@ fetch(DATA_FILE, { cache: "no-cache" })
       updated: modified ? new Date(modified).toISOString().slice(0, 10) : "",
     }));
   })
-  .then(data => { startDirectory(data); startAddForm(data); })
-  .catch(err => {
+  .then(data => {
+    try { startDirectory(data); } catch (e) { console.error("Directory:", e); }
+    try { startAddForm(data); } catch (e) { console.error("Add organization form:", e); }
+  }, err => {
     const msg = location.protocol === "file:"
       ? "Open this page through a local server (for example VS Code Live Server) or the deployed site. Browsers block loading partners.json from a file."
       : `Could not load the partner list. ${err.message}`;
@@ -18,7 +20,8 @@ fetch(DATA_FILE, { cache: "no-cache" })
   });
 function startDirectory(DATA) {
   const CFG = window.SI_CONFIG;
-  const $ = id => document.getElementById(id);
+  const $ = id => document.getElementById(id) || document.createElement("input");
+  const on = (sel, ev, fn) => { const el = document.querySelector(sel); if (el) el.addEventListener(ev, fn); };
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const gh = {
@@ -96,7 +99,7 @@ function startDirectory(DATA) {
 
   function readHash() {
     const h = new URLSearchParams(location.hash.slice(1));
-    state.view = "all"; 
+    state.view = "all";
     state.q = h.get("q") || "";
     state.sort = h.get("sort") === "name" ? "name" : "proof";
     state.region = REGIONS.includes(h.get("region")) ? h.get("region") : "";
@@ -190,6 +193,8 @@ function startDirectory(DATA) {
     }).join("");
   }
   function render() { renderFilters(); renderList(); writeHash(); }
+
+  // Profile
   const sec = (t, b) => b ? `<section class="sec"><h3>${esc(t)}</h3>${b}</section>` : "";
   const txt = t => t ? `<p>${esc(t)}</p>` : "";
   function projectsHTML(o) {
@@ -241,6 +246,7 @@ function startDirectory(DATA) {
     document.body.style.overflow = ""; currentOrg = null; writeHash();
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
   }
+
   function exportCSV() {
     const cols = [["Organization", o => o.name], ["Type", o => o.kind], ["Region", o => o.regionDetail || o.region],
       ["Client category", o => o.segments.join("; ")], ["Proof of work", o => o.proof], ["Institution-ready", o => o.institutionReady ? "Yes" : "No"],
@@ -256,11 +262,12 @@ function startDirectory(DATA) {
     document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
   }
+
   function resetAll() {
     Object.assign(state, { view: "all", q: "", sort: "proof", region: "", ai: null });
     SETS.forEach(k => state[k].clear()); $("q").value = ""; render();
   }
-  document.querySelector(".toolbar").addEventListener("click", e => {
+  on(".toolbar", "click", e => {
     const b = e.target.closest(".tab[data-key]");
     if (!b) return;
     const set = state[b.dataset.key], v = b.dataset.value;
@@ -291,7 +298,7 @@ function startDirectory(DATA) {
     render();
     $("q").focus();
   }
-  document.querySelector(".mode").addEventListener("click", e => {
+  on(".mode", "click", e => {
     const b = e.target.closest("button[data-mode]");
     if (b && b.dataset.mode !== state.mode) setMode(b.dataset.mode);
   });
@@ -382,8 +389,9 @@ function startDirectory(DATA) {
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  $("open-legend").addEventListener("click", () => $("legend").showModal());
-  $("foot-legend").addEventListener("click", () => $("legend").showModal());
+  const openLegend = () => { const d = document.getElementById("legend"); if (d && d.showModal) d.showModal(); };
+  $("open-legend").addEventListener("click", openLegend);
+  $("foot-legend").addEventListener("click", openLegend);
 
   const orgFromHash = readHash();
   if (state.q) { state.mode = "search"; setTimeout(() => setMode("search"), 0); }
@@ -397,6 +405,7 @@ function startAddForm(DATA) {
   const g = id => document.getElementById(id);
   const dlg = g("add"), form = g("add-form"), projects = g("add-projects"), errors = g("add-errors"),
         done = g("add-done"), fields = g("add-fields"), foot = g("add-foot");
+  if (!dlg || !form || !projects || !g("open-add")) return;
   const existing = new Set((DATA.orgs || []).map(o => String(o.name).trim().toLowerCase()));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   function addProject() {
