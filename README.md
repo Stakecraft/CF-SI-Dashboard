@@ -1,17 +1,31 @@
-# Canton SI and Dev studio directory
+# Canton Partners Dashboard
 
-Directory of the SIs & Dev Studios the Canton Foundation works with: their client category, their proof of work on Canton, and whether they are ready for institutional work.
+Directory of the SIs and dev studios the Canton Foundation works with: their client category, their proof of work on Canton, and their credentials (Canton Partners Program member, Daml certified).
 
-## Add a new organisation
+All the data is in one file: **`partners.json`**. The page reads it directly, so there is nothing to build.
 
-1. Open the directory and click **Add an organisation**.
-2. Fill in the form and click **Continue to GitHub**, then **Open GitHub**.
-3. GitHub opens with `orgs/<name>.json` already written. Click **Commit changes** and confirm.
+## Change an organization
 
-That's it. `index.html` updates within a minute or two. If you chose to open a pull request
-instead of committing directly, it is checked and merged. The form refuses names already in the directory, and GitHub will not let
-it overwrite an existing file, so adding can never change someone else's entry.
+1. Open [`partners.json`](partners.json) and click the pencil icon to edit.
+2. Find the organization (Ctrl+F / Cmd+F) and change what you need.
+3. Click **Commit changes** and open a pull request.
 
-## Change an existing organisation
+For example, when a partner joins the program or gets certified, change `false` to `true`:
 
-Open its file in `orgs/`, edit, and open the pull request. 
+```json
+"programMember": true,
+"damlCertified": true,
+```
+
+## Add an organization
+
+Easiest: open the dashboard, click **Add organization**, fill in the form and copy the entry it gives you. Paste it on a new line right after the `[` on line 1 of `partners.json`.
+
+Or by hand: copy any existing entry, from its `{` to its `},`, paste it as a new entry and change the values. Every entry has the same fields in the same order. The order of entries doesn't matter; the page sorts them.
+
+## Files
+
+- `partners.json`: the data
+- `index.html`, `styles.css`, `app.js`: the page
+- `api/partner-search.js`: the AI search (Vercel function; needs the `GROQ_API_KEY` environment variable, optional `GROQ_MODEL`)
+- `check.py`: validates `partners.json`

@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/partner-search.js": {
-      "includeFiles": "orgs/**",
+      "includeFiles": "partners.json",
       "maxDuration": 30
     }
   }

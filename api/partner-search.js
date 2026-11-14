@@ -9,12 +9,10 @@ const STAGE_LABEL = { "Local / Designed": "building", "Building": "building", "T
 let catalogCache = null;
 function loadCatalog() {
   if (catalogCache) return catalogCache;
-  const dir = path.join(process.cwd(), "orgs");
+  const list = JSON.parse(fs.readFileSync(path.join(process.cwd(), "partners.json"), "utf8"));
   const orgs = [];
-  for (const file of fs.readdirSync(dir)) {
-    if (!file.endsWith(".json") || file.startsWith("_")) continue;
+  for (const o of Array.isArray(list) ? list : []) {
     try {
-      const o = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
       if (!o || typeof o.name !== "string") continue;
       const projects = (o.projects || []).filter(p => SHOWN_STAGES.includes(p.stage));
       orgs.push({
@@ -26,6 +24,7 @@ function loadCatalog() {
         demos: o.demos || [],
         strengths: clip(o.strengths, 240),
         ecosystem: clip(o.roles, 240),
+        credentials: [o.programMember === true && "Canton Partners Program member", o.damlCertified === true && "Daml certified"].filter(Boolean),
         work: projects.map(p => `${p.name} (${STAGE_LABEL[p.stage]})${p.description ? ": " + clip(p.description, 200) : ""}`),
       });
     } catch (e) {
@@ -51,6 +50,7 @@ function buildPrompt(question, orgs) {
       o.work.length ? `WORK ON CANTON: ${o.work.join("; ")}` : "WORK ON CANTON: none logged",
       o.strengths && `STRENGTHS: ${o.strengths}`,
       o.ecosystem && `ECOSYSTEM ROLE: ${o.ecosystem}`,
+      o.credentials.length && `CREDENTIALS: ${o.credentials.join(", ")}`,
     ].filter(Boolean);
     return parts.join(" | ");
   });
@@ -123,7 +123,7 @@ module.exports = async (req, res) => {
         model: MODEL,
         messages: buildPrompt(question, orgs),
         temperature: 0.2,
-        max_tokens: 4096,
+        max_tokens: 6096,
         reasoning_effort: "low",
       }),
     });
@@ -143,11 +143,11 @@ module.exports = async (req, res) => {
       const real = m && typeof m.name === "string" && byName.get(m.name.trim().toLowerCase());
       if (!real || seen.has(real)) continue;
       seen.add(real);
-      matches.push({ name: real, reason: clip(m.reason, 300) });
+      matches.push({ name: real, reason: clip(m.reason, 500) });
       if (matches.length >= MAX_MATCHES) break;
     }
     res.setHeader("Cache-Control", "no-store");
-    return res.status(200).json({ matches, note: clip(parsed.note, 300) });
+    return res.status(200).json({ matches, note: clip(parsed.note, 500) });
   } catch (e) {
     return res.status(502).json({ error: "Could not reach the AI service. Try again." });
   }
