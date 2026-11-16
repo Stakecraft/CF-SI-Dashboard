@@ -78,7 +78,7 @@ function startDirectory(DATA) {
       needsOnboarding: /onboarding/i.test(o.status || ""),
       unresearched: !o.roles,
       desc: o.strengths || o.segmentBasis || o.typeDetail || "",
-      haystack: [o.name, o.typeDetail, o.regionDetail, o.roles, o.strengths, o.credibility, o.segmentBasis, o.segments.join(" "),
+      haystack: [o.name, o.kind, o.typeDetail, o.region, o.regionDetail, o.roles, o.strengths, o.credibility, o.segmentBasis, o.segments.join(" "),
         ...demos, ...o.projects.map(p => `${p.name} ${p.description}`)].join(" ").toLowerCase(),
     });
   });
@@ -118,11 +118,21 @@ function startDirectory(DATA) {
     history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
   }
 
+  const STOP = new Set("a an and are as at be based but by can do for from have i i'm im in is it looking me my need of on only or our partner partners so some that the their them they this to want we who with work would you".split(" "));
+  function searchTerms(q) {
+    return String(q || "").toLowerCase().split(/[^a-z0-9&'-]+/)
+      .map(t => t.replace(/(ization|isation|ized|ised|izing|ising|ize|ise)$/, "i").replace(/s$/, ""))
+      .filter(t => t.length > 1 && !STOP.has(t));
+  }
+  const hitCount = (o, terms) => terms.filter(t => o.haystack.includes(t)).length;
   function matches(o, skip) {
     const view = VIEWS.find(v => v.id === state.view);
-    const q = state.q.trim().toLowerCase();
+    const terms = searchTerms(state.q);
+    // One or two words must all match. A longer search (a typed sentence) needs two matching words,
+    // and results are ranked by how many match.
+    const need = terms.length <= 2 ? terms.length : 2;
     return (skip === "view" || view.test(o)) &&
-      (!q || q.split(/\s+/).every(t => o.haystack.includes(t))) &&
+      (!terms.length || hitCount(o, terms) >= need) &&
       (!state.region || o.region === state.region) &&
       (skip === "kind" || !state.kind.size || state.kind.has(o.kind)) &&
       (skip === "segment" || !state.segment.size || o.segments.some(s => state.segment.has(s))) &&
@@ -135,7 +145,10 @@ function startDirectory(DATA) {
     const byProof = (a, b) => PROOF.indexOf(a.proof) - PROOF.indexOf(b.proof) || b.shipped - a.shipped ||
       TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || byName(a, b);
     const byAI = (a, b) => state.ai.names.indexOf(a.name) - state.ai.names.indexOf(b.name);
-    return orgs.filter(o => matches(o)).sort(state.ai ? byAI : state.sort === "name" ? byName : byProof);
+    const terms = searchTerms(state.q);
+    const byHits = (a, b) => hitCount(b, terms) - hitCount(a, terms) || byProof(a, b);
+    const order = state.ai ? byAI : terms.length > 2 ? byHits : state.sort === "name" ? byName : byProof;
+    return orgs.filter(o => matches(o)).sort(order);
   }
 
   function renderStats() {
@@ -362,7 +375,8 @@ function startDirectory(DATA) {
       </div>`;
     out.querySelector("#ai-show").addEventListener("click", () => {
       state.ai = { names: found.map(m => m.name), reasons: Object.fromEntries(found.map(m => [m.name, m.reason])) };
-      state.view = "all"; state.q = "";
+      state.view = "all"; state.q = ""; state.region = "";
+      SETS.forEach(k => state[k].clear());
       render();
       $("results").scrollIntoView({ behavior: "smooth" });
     });
