@@ -113,48 +113,11 @@
   {
     "name": "SBI Digital Practice",
     "kind": "SI",
-    "typeDetail": "System integrator",
-    "region": "Europe",
-    "regionDetail": "Europe / Global",
-    "segments": [
-      "Institutional",
-      "Infrastructure & nodes"
-    ],
-    "segmentBasis": "Catalyst suite for institutional payments and digital assets; approved NaaS provider",
-    "tier": "Core",
-    "status": "Deployed on Mainnet",
-    "programMember": true,
-    "damlCertified": false,
-    "roles": "Super Validator; Premier Foundation member; Head of Product on the CF board; approved NaaS validator provider; Dev Fund grantee (milestones reviewed by DevRel)",
-    "firstActivity": "Founding-era Premier member and SV (exact start not recorded)",
-    "internalStart": "",
-    "strengths": "Institutional payments and integration layer; Canton-native product suite",
-    "credibility": "Established financial-services SI",
-    "openQuestions": "Name the MainNet projects and clients",
-    "demos": [],
-    "sources": [
-      "https://canton.foundation/about-the-foundation/",
-      "https://canton.foundation/validators/"
-    ],
-    "projects": [
-      {
-        "name": "(project not named in sheet)",
-        "stage": "Live / Mainnet",
-        "timeline": "",
-        "description": "",
-        "notes": "Add named projects"
-      }
-    ]
-  },
-  {
-    "name": "SBI Digital Practice",
-    "kind": "SI",
     "typeDetail": "Canton-dedicated integrator (wholly owned SBI Holdings subsidiary, formerly SBI Security Solutions)",
     "region": "APAC",
     "regionDetail": "Japan (Tokyo) / Japan–Korea corridor",
     "segments": [
-      "Institutional",
-      "Payments & stablecoins"
+      "Institutional"
     ],
     "segmentBasis": "Plans, builds and operates Canton infrastructure and apps for Japanese financial institutions; building integration layers for a Japan–Korea stablecoin settlement network",
     "tier": "Core",
@@ -179,7 +142,7 @@
     "projects": [
       {
         "name": "Project Musubi (with Nodeinfra)",
-        "stage": "MOU / testing",
+        "stage": "Building",
         "timeline": "MOU announced 7 Aug 2026; test-token phase first, no commercial launch date given",
         "description": "Japan–Korea cross-border payment and settlement network on Canton using atomic payment-versus-payment and distributed peer netting. Starts with yen and won test tokens, moving to regulated stablecoins once each market's rules allow.",
         "notes": "SBI Digital Practice builds integration layers and onboards Japanese institutions; Nodeinfra builds the settlement protocol, Daml contracts and developer tooling"
@@ -193,11 +156,10 @@
     "region": "Global",
     "regionDetail": "Global (US HQ); Canton activity visible in Korea",
     "segments": [
-      "Institutional",
-      "Custody & wallets"
+      "Institutional"
     ],
     "segmentBasis": "IBM Digital Asset Haven (built with Dfns) lets institutions create Canton wallets via a shared validator or their own connected validator",
-    "tier": "Emerging",
+    "tier": "Active",
     "status": "Product live (Canton supported)",
     "programMember": true,
     "damlCertified": false,
@@ -227,16 +189,13 @@
   },
   {
     "name": "Digital Asset",
-    "kind": "Core developer",
+    "kind": "SI",
     "typeDetail": "Creator and core developer of Canton, Daml and Splice; application and tooling provider",
-    "region": "North America",
-    "regionDetail": "US (New York) / Global",
+    "region": "Global",
+    "regionDetail": "Global",
     "segments": [
       "Institutional",
-      "Infrastructure & nodes",
-      "Tokenization & RWA",
-      "Developer tooling",
-      "Wallets & exchanges"
+      "Infrastructure & nodes"
     ],
     "segmentBasis": "Built and maintains the Canton protocol, Daml and the Splice code that runs the Global Synchronizer; ships DA Registry for asset issuance; maintains the Wallet SDK, dApp SDK, Wallet Gateway and DPM; delivery partner on the network's flagship institutional deployments",
     "tier": "Core",
