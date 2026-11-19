@@ -1,188 +1,5 @@
 [
   {
-    "name": "5North",
-    "kind": "Dev studio",
-    "typeDetail": "Dev studio / venture studio",
-    "region": "Global",
-    "regionDetail": "Global",
-    "segments": [
-      "DeFi & retail",
-      "Infrastructure & nodes"
-    ],
-    "segmentBasis": "Loop retail wallet and Lighthouse explorer; approved NaaS provider",
-    "tier": "Core",
-    "status": "Deployed on Mainnet",
-    "programMember": false,
-    "damlCertified": false,
-    "roles": "Super Validator; Premier Foundation member; founder Yiannis Varelas on the CF board; Loop wallet (featured app); 5N Lighthouse explorer; approved NaaS validator provider",
-    "firstActivity": "Founding-era Premier member and SV (exact start not recorded)",
-    "internalStart": "",
-    "strengths": "Wallet UX, explorers, foundational Canton infrastructure",
-    "credibility": "Also active as an investor (listed on Ecosystem VC tab)",
-    "openQuestions": "Add named projects to the Engagement tab",
-    "demos": [],
-    "sources": [
-      "https://canton.foundation/about-the-foundation/",
-      "https://www.cantonecosystem.com/"
-    ],
-    "projects": [
-      {
-        "name": "(project not named in sheet)",
-        "stage": "Live / Mainnet",
-        "timeline": "",
-        "description": "",
-        "notes": "Add named projects (e.g. Loop wallet, Lighthouse explorer)"
-      }
-    ]
-  },
-  {
-    "name": "AngelHack",
-    "kind": "Dev studio",
-    "typeDetail": "Developer education + dev studio",
-    "region": "Global",
-    "regionDetail": "Global (APAC-heavy)",
-    "segments": [
-      "Developer education",
-      "DeFi & retail"
-    ],
-    "segmentBasis": "Canton Core Academy and hackathons; building Kairo RFQ DEX and Sanctum",
-    "tier": "Core",
-    "status": "1 live, 1 on TestNet",
-    "programMember": false,
-    "damlCertified": false,
-    "roles": "Super Validator; General Foundation member; ran Canton Core Academy, Canton Construct ideathon (Nov 2025) and Canton Catalyst 2026 showcase (Mar 2026)",
-    "firstActivity": "Sep 2025 (Canton Core Academy launch)",
-    "internalStart": "",
-    "strengths": "Developer funnel at scale: education, hackathons, incubation; now also building apps",
-    "credibility": "Founded 2011; reports 25,000+ developers through the Canton Academy programme",
-    "openQuestions": "Refresh Kairo/Sanctum status (March targets); is 'AHA' on the Expansion tab the same org?",
-    "demos": [],
-    "sources": [
-      "https://www.canton.network/blog/angelhack-launches-canton-core-academy",
-      "https://angelhack.com/case-studies/service/developer-quests/"
-    ],
-    "projects": [
-      {
-        "name": "Kairo",
-        "stage": "Live / Mainnet",
-        "timeline": "Open Beta - Mid March",
-        "description": "RFQ DEX",
-        "notes": "Timeline is from March; refresh status"
-      },
-      {
-        "name": "Sanctum",
-        "stage": "Testnet",
-        "timeline": "Mainnet - March",
-        "description": "Tokenisation platform",
-        "notes": "Mainnet target (March) has passed; confirm whether it launched"
-      }
-    ]
-  },
-  {
-    "name": "Cantor8",
-    "kind": "Dev studio",
-    "typeDetail": "Dev studio / product builder",
-    "region": "Not recorded",
-    "regionDetail": "",
-    "segments": [
-      "DeFi & retail",
-      "Infrastructure & nodes"
-    ],
-    "segmentBasis": "C8 retail wallet, swap and vault; approved NaaS provider",
-    "tier": "Core",
-    "status": "Deployed on Mainnet",
-    "programMember": false,
-    "damlCertified": false,
-    "roles": "General Foundation member (logo on CF site ~Nov 2025); approved NaaS validator provider; C8 Wallet featured app",
-    "firstActivity": "~Nov 2025 (Foundation membership, proxy)",
-    "internalStart": "",
-    "strengths": "Wallets, swap modules, vaults; Daml engineering and validator infrastructure",
-    "credibility": "Self-described 'ConsenSys of Canton' (HackerNoon profile); treat as marketing",
-    "openQuestions": "Region and team size not recorded",
-    "demos": [],
-    "sources": [
-      "https://canton.foundation/about-the-foundation/",
-      "https://hackernoon.com/cantor8-building-the-future-of-canton-network"
-    ],
-    "projects": [
-      {
-        "name": "Wallet",
-        "stage": "Live / Mainnet",
-        "timeline": "",
-        "description": "C8 Wallet"
-      },
-      {
-        "name": "Swap",
-        "stage": "Live / Mainnet",
-        "timeline": "",
-        "description": ""
-      },
-      {
-        "name": "Registry",
-        "stage": "Live / Mainnet",
-        "timeline": "",
-        "description": ""
-      },
-      {
-        "name": "Private transfer",
-        "stage": "Live / Mainnet",
-        "timeline": "",
-        "description": ""
-      }
-    ]
-  },
-  {
-    "name": "Deloitte",
-    "kind": "SI",
-    "typeDetail": "System integrator (Big 4)",
-    "region": "Global",
-    "regionDetail": "Global",
-    "segments": [
-      "Institutional"
-    ],
-    "segmentBasis": "Big 4; Canton Network launch participant",
-    "tier": "Active",
-    "status": "Not engaged in sheet",
-    "programMember": false,
-    "damlCertified": false,
-    "roles": "Among 2023 Canton Network launch participants; listed on the Canton ecosystem site as a service provider with Daml expertise",
-    "firstActivity": "May 2023 (Canton Network launch)",
-    "internalStart": "",
-    "strengths": "Advisory and delivery across most network utilities",
-    "credibility": "Big 4 firm",
-    "openQuestions": "Identify the current Canton practice lead",
-    "demos": [],
-    "sources": [
-      "https://www.cantonecosystem.com/",
-      "https://fortune.com/crypto/2023/05/09/deloitte-goldman-sachs-microsoft-among-institutional-players-partnering-on-new-blockchain-network/"
-    ],
-    "projects": []
-  },
-  {
-    "name": "EY",
-    "kind": "SI",
-    "typeDetail": "System integrator (Big 4)",
-    "region": "Global",
-    "regionDetail": "Global",
-    "segments": [
-      "Institutional"
-    ],
-    "segmentBasis": "Global Big 4",
-    "tier": "Pipeline",
-    "status": "Not engaged in sheet",
-    "programMember": false,
-    "damlCertified": false,
-    "roles": "",
-    "firstActivity": "",
-    "internalStart": "",
-    "strengths": "",
-    "credibility": "",
-    "openQuestions": "",
-    "demos": [],
-    "sources": [],
-    "projects": []
-  },
-  {
     "name": "HydraX",
     "kind": "SI",
     "typeDetail": "Regulated market infra + integrator",
@@ -194,7 +11,7 @@
     "segmentBasis": "MAS-regulated; live deployments with SE Asian exchanges and custodians; approved NaaS provider",
     "tier": "Core",
     "status": "3 live",
-    "programMember": false,
+    "programMember": true,
     "damlCertified": false,
     "roles": "Approved NaaS validator provider; launched Sigma Value Token, first tokenised structured product on Canton (Apr 2025); Canton Buildcast Ep. 6 (May 2025); HX Gateway API (Jul 2026)",
     "firstActivity": "Apr 2025 (Sigma Value Token launch)",
@@ -232,30 +49,6 @@
     ]
   },
   {
-    "name": "Infosys",
-    "kind": "SI",
-    "typeDetail": "System integrator (large)",
-    "region": "Global",
-    "regionDetail": "Global",
-    "segments": [
-      "Institutional"
-    ],
-    "segmentBasis": "Large financial SI",
-    "tier": "Pipeline",
-    "status": "Not engaged in sheet",
-    "programMember": false,
-    "damlCertified": false,
-    "roles": "",
-    "firstActivity": "",
-    "internalStart": "",
-    "strengths": "",
-    "credibility": "",
-    "openQuestions": "",
-    "demos": [],
-    "sources": [],
-    "projects": []
-  },
-  {
     "name": "IntellectEU",
     "kind": "SI",
     "typeDetail": "System integrator",
@@ -268,7 +61,7 @@
     "segmentBasis": "Catalyst suite for institutional payments and digital assets; approved NaaS provider",
     "tier": "Core",
     "status": "Deployed on Mainnet",
-    "programMember": false,
+    "programMember": true,
     "damlCertified": false,
     "roles": "Super Validator; Premier Foundation member; Head of Product on the CF board; approved NaaS validator provider; Dev Fund grantee (milestones reviewed by DevRel)",
     "firstActivity": "Founding-era Premier member and SV (exact start not recorded)",
@@ -292,63 +85,6 @@
     ]
   },
   {
-    "name": "Launchnodes Labs",
-    "kind": "Dev studio",
-    "typeDetail": "Node provider + dev studio",
-    "region": "Not recorded",
-    "regionDetail": "",
-    "segments": [
-      "Infrastructure & nodes",
-      "DeFi & retail"
-    ],
-    "segmentBasis": "White-label NaaS provider; P2P trading and vault apps in progress",
-    "tier": "Active",
-    "status": "Infra live; apps local/design",
-    "programMember": false,
-    "damlCertified": false,
-    "roles": "General Foundation member (logo ~Oct 2025); approved white-label, multi-tenant NaaS provider",
-    "firstActivity": "~Oct 2025 (Foundation membership, proxy)",
-    "internalStart": "",
-    "strengths": "Node operations and staking infrastructure",
-    "credibility": "Non-custodial staking and node provider across networks",
-    "openQuestions": "Engagement row says Mainnet but its own description says apps are local; reconcile",
-    "demos": [],
-    "sources": [
-      "https://www.canton.network/ecosystem/launchnodes",
-      "https://www.launchnodes.com/canton/"
-    ],
-    "projects": [
-      {
-        "name": "FlowP2P",
-        "stage": "Local / Designed",
-        "timeline": "",
-        "description": "Peer-to-peer buying and selling of any CIP-56 token",
-        "check": "row marked Mainnet but own description says local environment, targeting DevNet/TestNet next"
-      },
-      {
-        "name": "Vault",
-        "stage": "Local / Designed",
-        "timeline": "",
-        "description": "Infrastructure-independent multisig vault",
-        "notes": "Same conflict as FlowP2P"
-      },
-      {
-        "name": "Lido Yield",
-        "stage": "Local / Designed",
-        "timeline": "",
-        "description": "Makes Lido staking yield available to CC holders on Canton via Chainlink",
-        "notes": "Design phase"
-      },
-      {
-        "name": "Knowledge Engine",
-        "stage": "Local / Designed",
-        "timeline": "",
-        "description": "Incentivised quiz app to help Daml devs get started",
-        "notes": "Local environment"
-      }
-    ]
-  },
-  {
     "name": "LG CNS",
     "kind": "SI",
     "typeDetail": "System integrator (large)",
@@ -360,8 +96,8 @@
     "segmentBasis": "Large financial and public-sector SI",
     "tier": "Pipeline",
     "status": "Needs onboarding",
-    "programMember": false,
-    "damlCertified": false,
+    "programMember": true,
+    "damlCertified": true,
     "roles": "No public Canton activity found",
     "firstActivity": "",
     "internalStart": "",
@@ -375,239 +111,207 @@
     "projects": []
   },
   {
-    "name": "LimeChain",
-    "kind": "Dev studio",
-    "typeDetail": "Blockchain consulting & engineering (est. 2017)",
+    "name": "SBI Digital Practice",
+    "kind": "SI",
+    "typeDetail": "System integrator",
     "region": "Europe",
-    "regionDetail": "Europe-based; Geography-agnostic delivery",
+    "regionDetail": "Europe / Global",
+    "segments": [
+      "Institutional",
+      "Infrastructure & nodes"
+    ],
+    "segmentBasis": "Catalyst suite for institutional payments and digital assets; approved NaaS provider",
+    "tier": "Core",
+    "status": "Deployed on Mainnet",
+    "programMember": true,
+    "damlCertified": false,
+    "roles": "Super Validator; Premier Foundation member; Head of Product on the CF board; approved NaaS validator provider; Dev Fund grantee (milestones reviewed by DevRel)",
+    "firstActivity": "Founding-era Premier member and SV (exact start not recorded)",
+    "internalStart": "",
+    "strengths": "Institutional payments and integration layer; Canton-native product suite",
+    "credibility": "Established financial-services SI",
+    "openQuestions": "Name the MainNet projects and clients",
+    "demos": [],
+    "sources": [
+      "https://canton.foundation/about-the-foundation/",
+      "https://canton.foundation/validators/"
+    ],
+    "projects": [
+      {
+        "name": "(project not named in sheet)",
+        "stage": "Live / Mainnet",
+        "timeline": "",
+        "description": "",
+        "notes": "Add named projects"
+      }
+    ]
+  },
+  {
+    "name": "SBI Digital Practice",
+    "kind": "SI",
+    "typeDetail": "Canton-dedicated integrator (wholly owned SBI Holdings subsidiary, formerly SBI Security Solutions)",
+    "region": "APAC",
+    "regionDetail": "Japan (Tokyo) / Japan–Korea corridor",
+    "segments": [
+      "Institutional",
+      "Payments & stablecoins"
+    ],
+    "segmentBasis": "Plans, builds and operates Canton infrastructure and apps for Japanese financial institutions; building integration layers for a Japan–Korea stablecoin settlement network",
+    "tier": "Core",
+    "status": "In development",
+    "programMember": true,
+    "damlCertified": false,
+    "roles": "SBI Group's dedicated Canton Network entity; group affiliate SBI Digital Asset Holdings is a Premier Foundation member and founding Canton participant; 'SBI' is listed as a Super Validator; SBI Holdings has invested in Digital Asset and led a round in Temple Digital Group",
+    "firstActivity": "SBI Digital Asset Holdings was a founding Canton Network participant (May 2023); SBI Digital Practice renamed and refocused on Canton effective 22 Jun 2026",
+    "internalStart": "",
+    "strengths": "Connecting existing Japanese financial-institution systems to Canton; SBI Group relationships for onboarding in Japan; compliance and cross-border payments focus",
+    "credibility": "Part of SBI Group, one of Japan's largest financial groups; led by representative director Ryo Shimotsu",
+    "openQuestions": "Confirm whether the SV seat and Premier membership sit with SBI DAH or SBI Digital Practice; named Japanese bank participants in Project Musubi; commercial launch date",
+    "demos": [],
+    "sources": [
+      "https://canton.foundation/about-the-foundation/",
+      "https://fxnewsgroup.com/forex-news/institutional/sbi-security-solutions-changes-its-name-to-sbi-digital-practice/",
+      "https://crypto.news/sbi-expands-beyond-ripple-with-canton-network-unit/",
+      "https://crypto.news/sbi-plans-japan-korea-stablecoin-network-on-canton/",
+      "https://www.sbigroup.co.jp/english/news/pdf/2026/0807_a_en.pdf",
+      "https://www.canton.network/ecosystem/sbi-digital-asset-holdings"
+    ],
+    "projects": [
+      {
+        "name": "Project Musubi (with Nodeinfra)",
+        "stage": "MOU / testing",
+        "timeline": "MOU announced 7 Aug 2026; test-token phase first, no commercial launch date given",
+        "description": "Japan–Korea cross-border payment and settlement network on Canton using atomic payment-versus-payment and distributed peer netting. Starts with yen and won test tokens, moving to regulated stablecoins once each market's rules allow.",
+        "notes": "SBI Digital Practice builds integration layers and onboards Japanese institutions; Nodeinfra builds the settlement protocol, Daml contracts and developer tooling"
+      }
+    ]
+  },
+  {
+    "name": "IBM",
+    "kind": "SI",
+    "typeDetail": "Global technology provider (digital asset custody and wallet platform)",
+    "region": "Global",
+    "regionDetail": "Global (US HQ); Canton activity visible in Korea",
+    "segments": [
+      "Institutional",
+      "Custody & wallets"
+    ],
+    "segmentBasis": "IBM Digital Asset Haven (built with Dfns) lets institutions create Canton wallets via a shared validator or their own connected validator",
+    "tier": "Emerging",
+    "status": "Product live (Canton supported)",
+    "programMember": true,
+    "damlCertified": false,
+    "roles": "Technology provider: Digital Asset Haven supports Canton validators on MainNet, TestNet and DevNet; co-hosted The Capital Forum: Canton at Institutional Scale in Seoul (30 Sep 2026) with Canton Foundation, Noves and Tiger Research; early investor in Digital Asset (2016 Series A). Not listed as a Foundation member, Super Validator or NaaS provider",
+    "firstActivity": "Investor in Digital Asset since 2016; Canton validator support documented in Digital Asset Haven (docs updated Mar 2026)",
+    "internalStart": "",
+    "strengths": "Bank-grade key management (HSM and MPC on IBM Z / LinuxONE, offline signing for cold storage); enterprise reach with regulated institutions",
+    "credibility": "Global enterprise technology company; Digital Asset Haven launched Oct 2025 with Dfns",
+    "openQuestions": "Named Canton client deployments; whether IBM Consulting delivers Canton integration work; confirm 'soft commitment' status before listing publicly",
+    "demos": [],
+    "sources": [
+      "https://www.ibm.com/products/digital-asset-haven",
+      "https://www.ibm.com/docs/en/daw/1.1.0?topic=validator-create-canton",
+      "https://newsroom.ibm.com/campaign?item=2487",
+      "https://www.linkedin.com/company/canton-network",
+      "https://cryptojobslist.com/crypto-events/the-capital-forum-canton-at-institutional-scale-republic-of-korea/view"
+    ],
+    "projects": [
+      {
+        "name": "IBM Digital Asset Haven: Canton support",
+        "stage": "Live / Mainnet",
+        "timeline": "Platform launched 27 Oct 2025 (SaaS and Hybrid SaaS); on-premises version planned Q2 2026",
+        "description": "Custody, transaction and settlement platform for banks, governments and corporates. Organizations link a Canton validator (shared, or their own via OAuth2) to create Canton wallets.",
+        "notes": "No named Canton client deployments found publicly"
+      }
+    ]
+  },
+  {
+    "name": "Digital Asset",
+    "kind": "Core developer",
+    "typeDetail": "Creator and core developer of Canton, Daml and Splice; application and tooling provider",
+    "region": "North America",
+    "regionDetail": "US (New York) / Global",
     "segments": [
       "Institutional",
       "Infrastructure & nodes",
-      "DeFi & retail"
+      "Tokenization & RWA",
+      "Developer tooling",
+      "Wallets & exchanges"
     ],
-    "segmentBasis": "Receivables tokenisation POC for a specialist factoring provider; MainNet validator; DeFi lending contracts and backend automation",
-    "tier": "Active",
-    "status": "Tokenization development, Factoring platform development in progress, regular CIP participant",
-    "programMember": false,
-    "damlCertified": false,
-    "roles": "Community Tech Partner (forum developer guidance); MainNet validator; Dev Fund applicant (FRED: Daml Development Reload, with Digital Asset; Daml tooling proposal in preparation); engineers in the Token Standards / Asset Standards, Daml Language & Developer Tooling, and DAR Package Management & App Lifecycle SIGs; dedicated Canton development services",
-    "firstActivity": "Apr 2026 (validator-operator application published)",
+    "segmentBasis": "Built and maintains the Canton protocol, Daml and the Splice code that runs the Global Synchronizer; ships DA Registry for asset issuance; maintains the Wallet SDK, dApp SDK, Wallet Gateway and DPM; delivery partner on the network's flagship institutional deployments",
+    "tier": "Core",
+    "status": "Deployed on Mainnet",
+    "programMember": true,
+    "damlCertified": true,
+    "roles": "Creator of Canton Network and Daml; developed and contributed Splice (Global Synchronizer, Canton Coin/Amulet, governance tooling) as an Apache-2.0 Hyperledger Lab; Super Validator since network genesis; Premier Foundation member; co-founder and CEO Yuval Rooz on the CF board; helped form the Global Synchronizer Foundation with the Linux Foundation; convenes the Canton Industry Working Group on collateral mobility; operates DA Registry; maintains the Wallet SDK, dApp SDK, Wallet Gateway and DPM",
+    "firstActivity": "Founded 2014; launched Canton Network with 30+ market participants in May 2023; Global Synchronizer and Canton Coin live on MainNet Jul 2024",
     "internalStart": "",
-    "strengths": "Use-case discovery & architecture, Daml application and asset-lifecycle design, financial-system and identity-attestation integration, protocol / SDK / developer tooling",
-    "credibility": "Engineering since 2017 across digital debt and credit platforms, institutional apps, DeFi lending and consumer tokens; accepted upstream SDK contributions, published smart-contract debugging and subgraph unit-testing tools, EVM-compatibility standards",
-    "openQuestions": "",
-    "demos": [
-      "Receivables tokenisation & factoring",
-      "Daml developer tooling & education (FRED)",
-      "Daml test output & Studio tooling (proposal in preparation)"
-    ],
-    "sources": [
-      "https://limechain.tech/canton-network-development-services",
-      "https://github.com/canton-foundation/canton-dev-fund/pull/937",
-      "https://github.com/canton-foundation/canton-dev-fund/pull/870"
-    ],
-    "projects": [
-      {
-        "name": "Receivables tokenisation & factoring POC",
-        "stage": "Delivered demo / POC",
-        "timeline": "",
-        "description": "On-chain shadow system for a specialist factoring provider, reconciling invoice lifecycle with operational records across Canton and two other chains"
-      },
-      {
-        "name": "FRED: Daml Development Reload",
-        "stage": "Local / Designed",
-        "timeline": "Oct 2026",
-        "description": "Dev Fund proposal (Developer Experience, Tooling & Education RFP), co-delivered with Digital Asset; proposal under review"
-      },
-      {
-        "name": "Daml test output, diagnostics & Studio workflow",
-        "stage": "Local / Designed",
-        "timeline": "Q4 2026",
-        "description": "Dev Fund proposal in preparation (RFP 19/18): JSON output for dpm test, readable diagnostics, Studio build/test controls; from LimeChain's Daml IDE gaps review"
-      }
-    ]
-  },
-  {
-    "name": "Moonsong Labs",
-    "kind": "Dev studio",
-    "typeDetail": "Dev studio + product builder",
-    "region": "Global",
-    "regionDetail": "USA / Europe / Global",
-    "segments": [
-      "Institutional",
-      "Developer education"
-    ],
-    "segmentBasis": "VaultKit institutional vault product; dpm tooling merged upstream; Community Tech Partner",
-    "tier": "Active",
-    "status": "Demos delivered; building VaultKit",
-    "programMember": false,
-    "damlCertified": false,
-    "roles": "General Foundation member; Community Tech Partner; Dev Fund grantee (Git-based DAR dependencies for dpm); QuickStart Uplift proposal with Digital Asset; Service Provider on the Canton Network Ecosystem",
-    "firstActivity": "Q4 2025 (public stablecoin + yield vault reference architecture)",
-    "internalStart": "",
-    "strengths": "Daml-certified engineering, institutional vaults, developer tooling, compliance",
-    "credibility": "Shipped production systems across several ecosystems including Ethereum, Solana, ZKsync, and Polkadot (Moonbeam)",
-    "openQuestions": "",
-    "demos": [
-      "Institutional vaults"
-    ],
-    "sources": [
-      "https://github.com/canton-foundation/canton-dev-fund/pull/105",
-      "https://github.com/canton-foundation/canton-dev-fund/pull/926",
-      "https://canton.foundation/about-the-foundation/",
-      "https://vaults.moonsonglabs.dev/demo",
-      "https://github.com/Moonsong-Labs/canton-vaults",
-      "https://moonsonglabs.com/blog/moonsong-labs-joins-canton-ecosystem-launches-institutional-readiness-guide/"
-    ],
-    "projects": [
-      {
-        "name": "VaultKit",
-        "stage": "Building",
-        "timeline": "",
-        "description": "Lets institutions launch and run vaults on Canton: Daml contracts, APIs, console"
-      },
-      {
-        "name": "Canton Vaults Patterns",
-        "stage": "Delivered demo / POC",
-        "timeline": "Sep 2026",
-        "description": "Open-source Daml vault patterns: KYB access, pluggable fees & private logic"
-      },
-      {
-        "name": "Git-Based DAR Dependencies for dpm",
-        "stage": "Delivered demo / POC",
-        "timeline": "Oct 2026",
-        "description": "Dev Fund grant; merged into Digital Asset's dpm"
-      },
-      {
-        "name": "Private Stablecoin",
-        "stage": "Delivered demo / POC",
-        "timeline": "Q4 2025",
-        "description": "Compliant stablecoin with private holdings, deposited into a yield vault"
-      },
-      {
-        "name": "Canton Readiness Guide",
-        "stage": "Delivered demo / POC",
-        "timeline": "Jun 2026",
-        "description": "Free guide for institutions planning a first Canton deployment"
-      }
-    ]
-  },
-  {
-    "name": "Nodeinfra",
-    "kind": "SI",
-    "typeDetail": "System integrator / infra",
-    "region": "APAC",
-    "regionDetail": "South Korea",
-    "segments": [
-      "Institutional",
-      "Infrastructure & nodes"
-    ],
-    "segmentBasis": "Tokenized deposit, stablecoin and MMF demos; approved NaaS provider",
-    "tier": "Active",
-    "status": "Demos delivered",
-    "programMember": false,
-    "damlCertified": false,
-    "roles": "Approved NaaS validator provider; public canton-tta test harness repo; offers Canton Zenith rollups",
-    "firstActivity": "",
-    "internalStart": "",
-    "strengths": "Validator operations, private synchronizers, rollup infrastructure",
-    "credibility": "Official Polygon Labs RaaS partner in Korea; runs Korbit's L2 infra",
-    "openQuestions": "Which network were demos on, and for which clients?",
+    "strengths": "Deepest Canton and Daml engineering bench in the ecosystem: protocol, Global Synchronizer, token standard, issuance and wallet tooling. Long-standing delivery relationships with banks, market infrastructures and asset managers",
+    "credibility": "Raised US$355M in Jun 2026 led by a16z crypto at about US$2B valuation; backers include Goldman Sachs, Citadel Securities, HSBC, BNP Paribas and DTCC. Engineers hold Daml 3 certification",
+    "openQuestions": "List the bank engagements DA delivered that can be named publicly; confirm whether a core protocol developer sits in the SI directory or under its own kind/filter",
     "demos": [],
     "sources": [
-      "https://canton.foundation/validators/",
-      "https://github.com/nodeinfra/canton-tta",
-      "https://nodeinfra.com/services/rollup"
+      "https://canton.foundation/about-the-foundation/",
+      "https://www.digitalasset.com/about",
+      "https://lfdecentralizedtrust.org/blog/introducing-splice-a-new-hyperledger-lab-that-supports-canton-network-interoperability",
+      "https://www.canton.network/canton-network-press-releases/the-canton-networks-global-synchronizer-and-canton-coin-go-live",
+      "https://www.linuxfoundation.org/press/leading-market-participants-partner-with-the-linux-foundation-to-form-the-global-synchronizer-foundation",
+      "https://docs.digitalasset.com/registry/overview",
+      "https://docs.digitalasset.com/registry/features/proof-of-transfer",
+      "https://crypto-economy.com/canton-network-unveils-proof-of-transfer-api-for-privacy-enabled-asset-verifiability/",
+      "https://canton.network/blog/canton-unlocks-wallet-stack",
+      "https://docs.canton.network/sdks-tools/sdks/wallet-sdk",
+      "https://docs.canton.network/sdks-tools/sdks/dapp-sdk/overview",
+      "https://www.canton.network/canton-network-press-releases/dtcc-and-digital-asset-partner-to-tokenize-dtc-custodied-u.s.-treasury-securities-on-the-canton-network",
+      "https://www.canton.network/canton-network-press-releases/canton-industry-working-group-showcases-expanded-24/7-global-collateral-mobility",
+      "https://www.securitiesfinancetimes.com/securitieslendingnews/repoarticle.php?article_id=228503",
+      "https://grafa.com/en/news/crypto/digital-asset-355m-canton-network"
     ],
     "projects": [
       {
-        "name": "Tokenized deposit demo",
-        "stage": "Delivered demo / POC",
-        "timeline": "",
-        "description": ""
+        "name": "Canton protocol and Daml",
+        "stage": "Live / Mainnet",
+        "timeline": "Canton Network launched May 2023; ongoing (Canton 3.x / Daml 3)",
+        "description": "Built and maintains the Canton privacy-preserving ledger protocol and the Daml smart contract language that every Canton application runs on.",
+        "notes": "Core open-source codebase"
       },
       {
-        "name": "Stablecoin demo",
-        "stage": "Delivered demo / POC",
-        "timeline": "",
-        "description": ""
+        "name": "Splice / Global Synchronizer and Canton Coin",
+        "stage": "Live / Mainnet",
+        "timeline": "Contributed as Hyperledger Lab Jun 2024; Global Synchronizer and Canton Coin live Jul 2024",
+        "description": "Open-source code Super Validators run to operate the decentralized Global Synchronizer, plus Amulet (Canton Coin), traffic purchase, governance tooling and reference apps.",
+        "notes": "Apache 2.0; governed through the Canton Foundation / CIP process"
       },
       {
-        "name": "MMF tokenization platform",
-        "stage": "Delivered demo / POC",
-        "timeline": "",
-        "description": ""
+        "name": "DA Registry and Proof of Transfer API",
+        "stage": "Live / Mainnet",
+        "timeline": "Proof of Transfer API launched Sep 2026",
+        "description": "Platform for issuers and tokenizers to issue, mobilize and manage institutional assets on Canton using the Token Standard. The Proof of Transfer API lets anyone confirm a transfer's status (successful, pending, failed) without revealing its data.",
+        "notes": "Bybit integrated Proof of Transfer for USDCx transfers; native for all DA Registry assets"
       },
       {
-        "name": "Private synchronizer (NodeSTO)",
-        "stage": "Delivered demo / POC",
-        "timeline": "",
-        "description": ""
+        "name": "Wallet SDK, dApp SDK and Wallet Gateway",
+        "stage": "Live / Mainnet",
+        "timeline": "Full wallet stack announced Jun 2026; regular releases (dApp SDK 1.x)",
+        "description": "Developer SDKs for wallets, exchanges and custodians to integrate Canton, and for dApps to connect to user wallets; published under the canton-network GitHub org.",
+        "notes": "DA also maintains DPM (Daml package manager) and CN Quickstart"
+      },
+      {
+        "name": "DTCC tokenization on Canton",
+        "stage": "Live / Mainnet",
+        "timeline": "Announced 17 Dec 2025; MVP in controlled production H1 2026, scope expanding after",
+        "description": "Partnership with DTCC to mint a subset of DTC-custodied U.S. Treasury securities on Canton, using DTCC's ComposerX platforms; multi-year roadmap toward broader DTC-eligible assets.",
+        "notes": "DTCC also became Canton Foundation co-chair alongside Euroclear"
+      },
+      {
+        "name": "Global Collateral Network (Canton Industry Working Group)",
+        "stage": "Live / Mainnet",
+        "timeline": "Third transaction set Jan 2026; fourth set Feb 2026; ongoing through 2026",
+        "description": "Intraday repo and cross-border collateral transactions across multiple currencies and asset classes, with tokenized cash (LSEG DiSH) as the cash leg.",
+        "notes": "Participants include Citadel Securities, TreasurySpring, LSEG and Archax"
       }
     ]
-  },
-  {
-    "name": "Noders",
-    "kind": "Dev studio",
-    "typeDetail": "Dev studio + validator / NaaS operator + developer ecosystem (hackathons, incubator)",
-    "region": "Global",
-    "regionDetail": "Global",
-    "segments": [
-      "Developer education",
-      "Infrastructure & nodes"
-    ],
-    "segmentBasis": "Runs HackCanton hackathons and the AppsFactory incubator for Canton builders; builds go-daml, the open-source Go SDK for Canton, and DamlForge, a Python-syntax contract language for Canton; operates Canton validators and Node-as-a-Service",
-    "tier": "Active",
-    "status": "1 Featured App live; go-daml SDK in production",
-    "programMember": false,
-    "damlCertified": false,
-    "roles": "Official Community Tech Partner of the Canton Foundation; Dev Fund grantee: Go SDKs and Python DAZL Contributions for Canton (all milestones completed Oct 2026) and DamlForge, a Pythonic contract language PoC (approved Sep 2026); Canton validator and NaaS operator; organiser of HackCanton (Seasons 1-3 in 2026, Season 4 opens 12 Nov 2026); runs the AppsFactory Accelerator",
-    "firstActivity": "Sep 2025 (started building go-daml, the Go SDK for Canton)",
-    "internalStart": "",
-    "strengths": "Go and Python tooling for Canton; developer funnel from hackathon to accelerator to MainNet; node operations since 2017 across 20+ mainnets",
-    "credibility": "ISO/IEC 27001:2022 certified; go-daml audited by Cure53 (NOD-01); approved Featured Apps built with go-daml own UnitedApp; HackCanton: about 1000 builders from 60 countries",
-    "openQuestions": "",
-    "demos": [
-      "go-daml: Go SDK and code generator for Canton (Ledger API client, type-safe bindings from DAR files)",
-      "DamlForge: Canton contracts written in Python syntax, compiled to readable Daml",
-      "AppsFactory: hackathon, accelerator and app market platform for Canton"
-    ],
-    "sources": [
-      "https://noders.team/",
-      "https://appsfactory.cc/",
-      "https://github.com/noders-team/go-daml",
-      "https://github.com/canton-foundation/canton-dev-fund/pull/38",
-      "https://github.com/canton-foundation/canton-dev-fund/issues/274",
-      "https://github.com/noders-team/damlforge",
-      "https://github.com/canton-foundation/canton-dev-fund/pull/629"
-    ],
-    "projects": [
-      {
-        "name": "go-daml SDK",
-        "stage": "Live / Mainnet",
-        "timeline": "Dev Fund grant completed Oct 2026",
-        "description": "Open-source Go SDK and code generator for Canton, used in production by approved Featured Apps; audited by Cure53"
-      },
-      {
-        "name": "UnitedApp (AppsFactory)",
-        "stage": "Live / Mainnet",
-        "timeline": "",
-        "description": "Noders' approved Featured App, built on go-daml"
-      },
-      {
-        "name": "HackCanton and AppsFactory Accelerator",
-        "stage": "Live / Mainnet",
-        "timeline": "Season 4 opens 12 Nov 2026",
-        "description": "Hackathon-driven incubator for Canton apps: three hackathon seasons, accelerator cohorts, app market"
-      },
-      {
-        "name": "DamlForge",
-        "stage": "Delivered demo / POC",
-        "timeline": "Sep–Oct 2026",
-        "description": "Dev Fund grant: Python-syntax contract language that compiles to readable Daml; open source, published on PyPI"
-      }
-    ]
-  },
+  },    
   {
     "name": "Obsidian Systems",
     "kind": "Dev studio",
@@ -621,8 +325,8 @@
     "segmentBasis": "MainNet builds for DTCC and iCapital; approved NaaS provider",
     "tier": "Core",
     "status": "Deployed on Mainnet",
-    "programMember": false,
-    "damlCertified": false,
+    "programMember": true,
+    "damlCertified": true,
     "roles": "Super Validator; Premier Foundation member; partner Ryan Trinkle sits on the CF board (chairs Audit & Finance); approved NaaS validator provider; Community Tech Partner Program member; Dev Fund-funded Daml 3 developer certification",
     "firstActivity": "Founding-era Premier member and SV (exact start not recorded)",
     "internalStart": "",
@@ -650,48 +354,6 @@
     ]
   },
   {
-    "name": "Tenzro",
-    "kind": "Dev studio",
-    "typeDetail": "Dev studio / AI infra",
-    "region": "Not recorded",
-    "regionDetail": "",
-    "segments": [
-      "DeFi & retail"
-    ],
-    "segmentBasis": "AI trading and RWA apps; not a Foundation member",
-    "tier": "Active",
-    "status": "2 on MainNet (per sheet)",
-    "programMember": false,
-    "damlCertified": false,
-    "roles": "Not found in Foundation member, SV or NaaS lists. Publishes a Canton adapter (JSON Ledger API v2), Canton MCP server, and a wallet with Canton/Daml support on its own multi-VM chain",
-    "firstActivity": "Not determinable from public sources",
-    "internalStart": "",
-    "strengths": "AI agents, multi-chain settlement, Canton tooling",
-    "credibility": "Runs its own L1 (Tenzro Network, TNZO token)",
-    "openQuestions": "Stage vs notes conflict on Boli/Rivier; verify on Scan; not a Foundation member",
-    "demos": [],
-    "sources": [
-      "https://www.tenzro.com/docs/canton",
-      "https://github.com/tenzro/tenzro-wallet"
-    ],
-    "projects": [
-      {
-        "name": "Boli Platform (RWA)",
-        "stage": "Live / Mainnet",
-        "timeline": "Q1 2026",
-        "description": "Real World Asset tokenization platform",
-        "check": "stage says Mainnet but note says 'Preparing mainnet deployment'. Verify."
-      },
-      {
-        "name": "Rivier Platform (AI Trading)",
-        "stage": "Live / Mainnet",
-        "timeline": "Q1 2026",
-        "description": "Agentic / AI-powered trading platform",
-        "check": "stage says Mainnet but note says 'Preparing mainnet deployment'. Verify."
-      }
-    ]
-  },
-  {
     "name": "WaveBridge",
     "kind": "SI",
     "typeDetail": "Regulated digital asset infra",
@@ -703,7 +365,7 @@
     "segmentBasis": "KoFIU-registered VASP; MOU with KB Securities and Canton Foundation",
     "tier": "Active",
     "status": "Building Pado",
-    "programMember": false,
+    "programMember": true,
     "damlCertified": false,
     "roles": "Three-way MOU with KB Securities and Canton Foundation (4 Jun 2026); CF presenting with KB Securities at WaveBridge's Bridge Seoul (1 Oct 2026)",
     "firstActivity": "Jun 2026 (KB Securities / CF MOU)",

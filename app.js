@@ -92,8 +92,8 @@ function startDirectory(DATA) {
     { id: "unresearched", label: "Not yet researched", test: o => o.unresearched },
   ];
 
-  const SETS = ["kind", "segment", "proof", "creds"];
-  const state = { view: "all", q: "", sort: "proof", region: "", kind: new Set(), segment: new Set(), proof: new Set(), creds: new Set(),
+  const SETS = ["kind", "segment", "proof"];
+  const state = { view: "all", q: "", sort: "proof", region: "", kind: new Set(), segment: new Set(), proof: new Set(),
                   mode: "ai", ai: null /* { names: [...], reasons: {name: reason} } when an AI shortlist is applied */ };
   let currentOrg = null, lastFocus = null;
 
@@ -137,7 +137,6 @@ function startDirectory(DATA) {
       (skip === "kind" || !state.kind.size || state.kind.has(o.kind)) &&
       (skip === "segment" || !state.segment.size || o.segments.some(s => state.segment.has(s))) &&
       (skip === "proof" || !state.proof.size || state.proof.has(o.proof)) &&
-      (!state.creds.size || CREDS.every(c => !state.creds.has(c.id) || c.test(o))) &&
       (!state.ai || state.ai.names.includes(o.name));
   }
   function filtered() {
@@ -164,7 +163,6 @@ function startDirectory(DATA) {
   function renderFilters() {
     tabGroup("f-kind", "kind", "All types", KINDS);
     tabGroup("f-segment", "segment", "All clients", SEGMENTS);
-    tabGroup("f-creds", "creds", "All partners", CREDS);
     $("f-region").innerHTML = `<option value="">All regions</option>` + REGIONS.map(r => `<option ${state.region === r ? "selected" : ""}>${esc(r)}</option>`).join("");
     $("f-sort").value = state.sort;
   }
