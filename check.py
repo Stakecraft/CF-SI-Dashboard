@@ -5,6 +5,9 @@
 
 Standard library only. Runs on every pull request; the page reads partners.json directly,
 so there is nothing to build.
+
+partners.json is public. Only add information that is already public, with a source link.
+No internal notes, relationship tiers, client names that haven't been announced, or deals in talks.
 """
 import json
 import re
@@ -16,15 +19,13 @@ FILE = Path(__file__).resolve().parent / "partners.json"
 KINDS = ["SI", "Dev studio"]
 REGIONS = ["APAC", "Americas", "Europe", "MENA", "Global", "Not recorded"]
 SEGMENTS = ["Institutional", "DeFi & retail", "Infrastructure & nodes", "Developer education"]
-TIERS = ["Core", "Active", "Early", "Pipeline"]
 STAGES = ["Local / Designed", "Building", "Testnet", "Delivered demo / POC", "Live / Mainnet"]
 CONFIDENTIAL = ["Exploratory", "Evaluating scope"]
-TEXT = ["typeDetail", "regionDetail", "segmentBasis", "roles", "firstActivity", "internalStart",
-        "strengths", "credibility", "openQuestions"]
-FLAGS = ["programMember", "damlCertified"]
+TEXT = ["typeDetail", "regionDetail", "segmentBasis", "roles", "strengths", "credibility"]
+FLAGS = ["damlCertified"]
 LISTS = ["segments", "demos", "sources", "projects"]
-KEYS = {"name", "kind", "region", "tier", "status", *TEXT, *FLAGS, *LISTS}
-PROJECT_KEYS = {"name", "stage", "timeline", "description", "notes", "check"}
+KEYS = {"name", "kind", "region", *TEXT, *FLAGS, *LISTS}
+PROJECT_KEYS = {"name", "stage", "timeline", "description"}
 
 
 def check(i, o):
@@ -36,10 +37,10 @@ def check(i, o):
 
     for k in sorted(set(o) - KEYS):
         say(f"unknown field '{k}' (copy the fields from another entry)")
-    for k in ("name", "status"):
+    for k in ("name",):
         if not isinstance(o.get(k), str) or not o[k].strip():
             say(f"'{k}' is required")
-    for k, allowed in (("kind", KINDS), ("region", REGIONS), ("tier", TIERS)):
+    for k, allowed in (("kind", KINDS), ("region", REGIONS)):
         if o.get(k) not in allowed:
             say(f"'{k}' is '{o.get(k)}'; must be one of: {', '.join(allowed)}")
     for k in TEXT:
@@ -55,9 +56,6 @@ def check(i, o):
     elif segs and not str(o.get("segmentBasis", "")).strip():
         say("'segmentBasis' is required when 'segments' is filled in")
 
-    ist = o.get("internalStart", "")
-    if ist and not re.fullmatch(r"\d{4}-\d{2}(-\d{2})?", str(ist)):
-        say("'internalStart' must look like 2026-03 or 2026-03-15 (or \"\")")
 
     demos = o.get("demos", [])
     if not isinstance(demos, list) or any(not isinstance(d, str) or not d.strip() for d in demos):

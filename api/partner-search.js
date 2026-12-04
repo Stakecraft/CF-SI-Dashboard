@@ -27,13 +27,13 @@ function loadCatalog() {
       strengths: clip(o.strengths, 240),
       ecosystem: clip(o.roles, 240),
       credibility: clip(o.credibility, 200),
-      credentials: [o.programMember === true && "Canton Partners Program member", o.damlCertified === true && "Daml certified"].filter(Boolean),
+      credentials: [o.damlCertified === true && "Daml certified (engineers hold the Daml 3 certification)"].filter(Boolean),
       projects: projects.map(p => ({ name: p.name || "", stage: STAGE_LABEL[p.stage], description: clip(p.description, 200) })),
     };
     org.live = org.projects.filter(p => p.stage === "live").length;
     org.delivered = org.projects.filter(p => p.stage === "delivered").length;
     org.haystack = [org.name, org.kind, org.type, org.region, org.regionDetail, ...org.clients, ...org.demos,
-      org.strengths, org.ecosystem, org.credibility, o.status, o.segmentBasis,
+      org.strengths, org.ecosystem, org.credibility, o.segmentBasis, ...org.credentials,
       ...org.projects.map(p => `${p.name} ${p.description}`)].join(" ").toLowerCase();
     orgs.push(org);
   }
@@ -71,6 +71,7 @@ function buildPrompt(question, orgs) {
     "4. 'Dev shop', 'dev studio', 'developer' mean Dev studio. 'SI', 'integrator', 'consultancy' mean SI. If they accept either, include both.",
     "5. Banks and other financial institutions should get partners with Institutional clients first.",
     "6. Rank: meets everything first, then close matches. Within each, prefer proven work: live, then delivered, then building.",
+    "7. If they ask for Daml certified or certified engineers, only partners with CREDENTIALS: Daml certified meet that requirement.",
     "",
     "RULES",
     "- Use ONLY the catalogue below. Never invent partners, clients, projects or capabilities.",
@@ -126,6 +127,7 @@ function rankByKeywords(question, orgs) {
   const wantsInstitutional = INSTITUTION_WORDS.some(has);
   const wantsSI = /\b(si|sis|integrator|consultanc)/.test(q);
   const wantsStudio = /(dev shop|dev studio|studio|developer shop|agency)/.test(q);
+  const wantsCertified = /certif/.test(q);
   const scored = orgs.map(o => {
     let score = 0;
     const why = [];
@@ -149,6 +151,7 @@ function rankByKeywords(question, orgs) {
       else if (t.find.some(f => o.haystack.includes(f))) { score += 2; topicHits.push("profile"); }
     }
     if (wantsInstitutional && o.clients.includes("Institutional")) { score += 3; why.push("serves institutional clients"); }
+    if (wantsCertified) { if (o.credentials.length) { score += 6; why.push("Daml certified"); } else score -= 3; }
     if (wantsSI && !wantsStudio && o.kind === "SI") score += 1;
     if (wantsStudio && !wantsSI && o.kind === "Dev studio") score += 1;
     score += Math.min(o.live, 3) * 1 + Math.min(o.delivered, 3) * 0.5;

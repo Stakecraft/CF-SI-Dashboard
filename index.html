@@ -3,55 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
-<title>Canton Partners Dashboard</title>
-<meta name="description" content="Find a partner to build, launch and scale on Canton. Organizations working with the Canton Foundation and the work they have shipped.">
+<meta name="theme-color" content="#07060B">
+<title>Canton Foundation Directory</title>
+<meta name="description" content="Find the right partner to build on Canton. System integrators and dev studios, the work they have shipped on Canton, and who is Daml certified.">
+<meta property="og:title" content="Canton Foundation Directory">
+<meta property="og:description" content="Find the right partner to build on Canton: system integrators and dev studios, and the work they have shipped.">
 <link rel="icon" type="image/svg+xml" href="/canton.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="bg" aria-hidden="true"></div>
 <header class="header">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Canton Partners Dashboard, back to top">
-      <img src="canton-logo.png" alt="Canton Partners" width="186" height="38" onerror="this.hidden=true">
-      <span class="word">Canton Partners</span>
+    <a class="brand" href="#top" aria-label="Canton Foundation Directory, back to top">
+      <img src="canton.svg" alt="Canton Foundation" height="34" onerror="this.hidden=true">
+      <span class="word">Canton Foundation</span>
+      <span class="product"> Directory</span>
     </a>
     <nav aria-label="Main">
-      <a class="nav-text" data-program="" href="https://partners.canton.foundation/">Partners Program</a>
+      <a class="nav-text" href="#directory">Directory</a>
+      <button type="button" class="nav-text" id="open-legend">How it works</button>
       <a class="nav-text" id="nav-report" target="_blank" rel="noopener">Report information</a>
-      <a class="nav-text" id="nav-edit" target="_blank" rel="noopener">Edit information</a>
       <button type="button" class="btn btn-yellow" id="open-add"><span>Add<span class="long"> organization</span></span></button>
     </nav>
   </div>
 </header>
-
 <main id="top">
   <section class="hero">
+    <div class="hero-c-wrap" aria-hidden="true"><svg class="hero-c" id="hero-c" viewBox="0 0 600 600"></svg></div>
+    <div class="drift" aria-hidden="true">
+      <i class="streak s1"></i><i class="streak s2 p"></i><i class="streak s3"></i><i class="streak s4 p"></i>
+      <i class="streak s5"></i><i class="streak s6 p"></i><i class="streak s7"></i>
+      <i class="sq q1"></i><i class="sq q2 y"></i><i class="sq q3"></i><i class="sq q4"></i><i class="sq q5 y"></i><i class="sq q6"></i>
+    </div>
     <div class="wrap center">
-      <h1 class="h2">Find a partner<br><em>to build on Canton.</em></h1>
-      <p class="sub">Organizations working with the Canton Foundation, and the work they have shipped on Canton. Ask in plain words, or browse the directory.</p>
+      <h1 class="display">Find the right team<br>to build <em>on Canton.</em></h1>
+      <p class="sub">System integrators and dev studios building on Canton, and the work they have shipped. Ask in plain words, or browse the directory.</p>
       <div class="search">
-        <div class="tabs mode" role="group" aria-label="Search mode">
-          <button type="button" class="tab" data-mode="ai" aria-pressed="true">✦ Ask AI</button>
-          <button type="button" class="tab" data-mode="search" aria-pressed="false">Keyword search</button>
+        <div class="search-in">
+          <div class="tabs mode" role="group" aria-label="Search mode">
+            <button type="button" class="tab" data-mode="ai" aria-pressed="true">✦ Ask AI</button>
+            <button type="button" class="tab" data-mode="search" aria-pressed="false">Keyword search</button>
+          </div>
+          <form class="search-row" id="ask-form" autocomplete="off">
+            <label class="vh" for="q">Ask or search for a partner</label>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" maxlength="400" placeholder="Who can build tokenized deposits for a bank in Korea?">
+            <button type="submit" class="btn btn-yellow" id="ask-btn">Ask <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="examples" id="ai-examples">
+            <span>TRY</span>
+            <button type="button">Custody partner in APAC with live work</button>
+            <button type="button">Who can demo an order book?</button>
+            <button type="button">Daml certified team for a bank</button>
+          </div>
+          <div class="ai-out" id="ai-out" aria-live="polite" hidden></div>
         </div>
-        <form class="search-row" id="ask-form" autocomplete="off">
-          <label class="vh" for="q">Ask or search for a partner</label>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="q" type="search" maxlength="400" placeholder="Who can build tokenized deposits for a bank in Korea?">
-          <button type="submit" class="btn btn-yellow" id="ask-btn">Ask</button>
-        </form>
-        <div class="examples" id="ai-examples">
-          <span>TRY</span>
-          <button type="button">Custody partner in APAC with live work</button>
-          <button type="button">Who can demo an order book?</button>
-          <button type="button">Stablecoin issuance for a bank</button>
-        </div>
-        <div class="ai-out" id="ai-out" aria-live="polite" hidden></div>
       </div>
     </div>
   </section>
@@ -59,15 +70,15 @@
   <section class="directory" id="directory" aria-labelledby="dir-title">
     <div class="wrap">
       <div class="dir-head">
-        <div>
-          <div class="eyebrow">Directory</div>
-          <h2 class="h2" id="dir-title">All partners.</h2>
-          <p class="sub">Open a profile to see their work on Canton, what they can demo, and sources.</p>
-        </div>
+        <h2 class="h2" id="dir-title">Every team, <em>one place.</em></h2>
+        <p class="sub">Check profiles to see their work on Canton, what they can demo, and more.</p>
       </div>
       <div class="toolbar">
-        <div class="tabs" id="f-kind" role="group" aria-label="Type"></div>
-        <div class="tabs" id="f-segment" role="group" aria-label="Client category"></div>
+        <div class="filters">
+          <div class="tabs" id="f-kind" role="group" aria-label="Type"></div>
+          <div class="tabs" id="f-segment" role="group" aria-label="Client category"></div>
+          <div class="tabs" id="f-cert" role="group" aria-label="Daml certification"></div>
+        </div>
         <div class="tools">
           <button type="button" class="chip-ai" id="ai-clear" hidden>AI shortlist ×</button>
           <label class="vh" for="f-region">Region</label>
@@ -86,11 +97,13 @@
 
   <section class="closing">
     <div class="wrap">
-      <h2>Not sure who fits?<br><em>Ask the Foundation.</em></h2>
-      <p class="s">We'll point you to the partner that fits your project.</p>
-      <div class="btns">
-        <a class="btn btn-yellow" href="mailto:partners@canton.foundation">Request an introduction</a>
-        <a class="btn btn-ghost" data-program="#path" href="#">Become a Partner</a>
+      <div class="closing-box">
+        <h2 class="display">Not sure who fits?<br><em>Ask the Foundation.</em></h2>
+        <p class="s">Tell us what you're building and we'll point you to the right team.</p>
+        <div class="btns">
+          <a class="btn btn-yellow" id="contact" href="#">Request an introduction <span aria-hidden="true">→</span></a>
+          <a class="btn btn-line" href="https://docs.canton.network" target="_blank" rel="noopener">Build it yourself <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -100,33 +113,34 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="#top" aria-label="Canton Partners Dashboard, back to top">
-          <img src="canton-logo.png" alt="Canton Partners" width="157" height="32" onerror="this.hidden=true">
-          <span class="word">Canton Partners</span>
+        <a class="brand" href="#top" aria-label="Canton Foundation Directory, back to top">
+          <img src="canton.svg" alt="Canton Foundation" height="30" onerror="this.hidden=true">
+          <span class="word">Canton Foundation</span>
         </a>
         <p class="tagline">Where finance <em>flows</em></p>
       </div>
-      <div class="program-col">
-        <h4>Program</h4>
-        <ul>
-          <li><a data-program="" href="#">Canton Partners Program</a></li>
-          <li><a data-program="#help" href="#">Partner categories</a></li>
-          <li><a data-program="#path" href="#">Path to partner</a></li>
-          <li><a data-program="#faq" href="#">FAQ</a></li>
-        </ul>
-      </div>
       <div>
         <h4>Developers</h4>
-        <ul><li><a href="https://certification.canton.foundation/">Developer Certification</a></li><li><a href="https://partners.canton.foundation/">Partners Program</a></li><li><a href="https://docs.canton.network">Docs</a></li></ul>
+        <ul>
+          <li><a href="https://docs.canton.network" target="_blank" rel="noopener">Docs ↗</a></li>
+          <li><a href="https://certification.canton.foundation/" target="_blank" rel="noopener">Daml certification ↗</a></li>
+          <li><a href="https://forum.canton.network" target="_blank" rel="noopener">Forum ↗</a></li>
+        </ul>
       </div>
       <div>
         <h4>This directory</h4>
         <ul>
-          <li><button type="button" id="foot-legend">How it's measured</button></li>
+          <li><button type="button" id="foot-legend">How it works</button></li>
           <li><a id="foot-edit" target="_blank" rel="noopener">Edit information</a></li>
           <li><a id="foot-report" target="_blank" rel="noopener">Report information</a></li>
           <li><button type="button" id="export">Download this view as CSV</button></li>
-          <li><a href="https://canton.foundation">Canton Foundation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Canton</h4>
+        <ul>
+          <li><a href="https://canton.foundation" target="_blank" rel="noopener">Canton Foundation ↗</a></li>
+          <li><a href="https://www.canton.network" target="_blank" rel="noopener">Canton Network ↗</a></li>
         </ul>
       </div>
     </div>
@@ -143,33 +157,27 @@
 
 <dialog class="legend" id="legend" aria-labelledby="legend-title">
   <div class="dlg-head">
-    <div><div class="dlg-title" id="legend-title">How proof of work is measured</div>
-    <div class="dlg-sub">Only work underway or done is listed. Deals still in talks or scoping are confidential and not shown.</div></div>
+    <div><div class="dlg-title" id="legend-title">How the directory works</div>
+    <div class="dlg-sub">Everything here is based on public information, with sources on each profile. Only work underway or done is listed.</div></div>
     <form method="dialog"><button class="x" aria-label="Close">×</button></form>
   </div>
   <div class="legend-body">
-    <h3>Stages</h3>
+    <h3>Proof of work</h3>
     <dl>
       <dt>Building</dt><dd>In design, built locally, or running on TestNet.</dd>
-      <dt>Delivered</dt><dd>Demo or POC completed.</dd>
+      <dt>Delivered</dt><dd>Demo or proof of concept completed.</dd>
       <dt>Live</dt><dd>Live on MainNet.</dd>
     </dl>
+    <h3>Daml Certified</h3>
+    <p>The team has engineers holding the Daml 3 developer certification from the Canton Foundation.</p>
     <h3>Institution-ready</h3>
-    <p>Serves institutional clients and has work live or delivered. Start here when an institution asks for an SI.</p>
-    <h3>Credentials</h3>
-    <dl>
-      <dt>Partners Program Member</dt><dd>Has joined the Canton Partners Program.</dd>
-      <dt>Daml Certified</dt><dd>Has engineers holding the Daml 3 certification.</dd>
-    </dl>
+    <p>Serves institutional clients and has work live or delivered on Canton.</p>
     <h3>Client category</h3>
-    <p>Based on the clients and products we can see, not on what the firm says about itself. Institutional is reserved for partners with proven delivery for large financial institutions, ideally in production.</p>
-    <h3>Tier (shown on profiles)</h3>
-    <dl>
-      <dt>Core</dt><dd>Super Validator, or Foundation member with MainNet work, or a regulated partner with live deployments.</dd>
-      <dt>Active</dt><dd>Verified Canton footprint with lighter production evidence.</dd>
-      <dt>Early</dt><dd>Some public Canton signal but no tracked project.</dd>
-      <dt>Pipeline</dt><dd>A target; no Canton activity found yet, or not researched.</dd>
-    </dl>
+    <p>Based on the clients and products we can see, not on what the firm says about itself. Institutional is reserved for partners with proven delivery for large financial institutions.</p>
+    <h3>AI search</h3>
+    <p>Matches your question against this directory only. Suggestions can be wrong, so check the profile and its sources.</p>
+    <h3>Something wrong or missing?</h3>
+    <p>Use Report information, or propose a change to partners.json on GitHub. Every change is reviewed before it goes live.</p>
   </div>
 </dialog>
 
@@ -177,7 +185,7 @@
   <form id="add-form" novalidate>
     <div class="dlg-head">
       <div><div class="dlg-title" id="add-title">Add an organization</div>
-      <div class="dlg-sub">For organizations not in the directory yet. You get an entry ready to paste into partners.json. To change an existing organization, use Edit information.</div></div>
+      <div class="dlg-sub">For SIs and dev studios building on Canton that aren't listed yet. You get an entry to paste into partners.json on GitHub; the Foundation reviews it before it goes live. Use public information only, with source links.</div></div>
       <button type="button" class="x" data-close aria-label="Close">×</button>
     </div>
     <div class="add-body" id="add-fields">
@@ -204,32 +212,24 @@
           <small>Base it on clients and products you can see. Institutional is only for proven delivery to large financial institutions.</small></label>
       </fieldset>
       <fieldset>
-        <legend>Relationship with the Foundation</legend>
+        <legend>On Canton</legend>
         <div class="grid2">
-          <label class="f"><span>Tier</span><select name="tier"><option value="">Choose</option><option>Core</option><option>Active</option><option>Early</option><option>Pipeline</option></select><small>Not sure? Use Pipeline.</small></label>
-          <label class="f"><span>Working with us since <i>(optional)</i></span><input type="month" name="internalStart"></label>
-          <div class="f f--wide"><span>Credentials</span>
-            <div class="checks">
-              <label><input type="checkbox" name="programMember"> Partners Program Member</label>
-              <label><input type="checkbox" name="damlCertified"> Daml Certified</label>
-            </div></div>
-          <label class="f f--wide"><span>Engagement status</span><input type="text" name="status" placeholder="Needs onboarding"></label>
           <label class="f f--wide"><span>Role in the Canton ecosystem <i>(optional)</i></span><input type="text" name="roles" placeholder="General Foundation member; runs a validator"></label>
-          <label class="f f--wide"><span>First public Canton activity <i>(optional)</i></span><input type="text" name="firstActivity" placeholder="Jun 2026 (MOU with Canton Foundation)"></label>
+          <div class="f f--wide"><span>Credentials</span>
+            <div class="checks"><label><input type="checkbox" name="damlCertified"> Daml Certified (engineers hold the Daml 3 certification)</label></div></div>
         </div>
       </fieldset>
       <fieldset>
         <legend>Proof of work</legend>
-        <p class="f" style="margin-bottom:8px"><small>Only work being built, delivered or live. Deals in talks or scoping are confidential and don't go here.</small></p>
+        <p class="f" style="margin-bottom:8px"><small>Only public work that is being built, delivered or live. Deals in talks or scoping don't go here.</small></p>
         <div id="add-projects"></div>
         <button type="button" class="link" id="add-project" style="margin-top:10px">Add another project</button>
       </fieldset>
       <fieldset>
-        <legend>Assessment (optional)</legend>
+        <legend>About them</legend>
         <div class="grid2">
-          <label class="f f--wide"><span>Strengths</span><input type="text" name="strengths"></label>
-          <label class="f f--wide"><span>Credibility outside Canton</span><input type="text" name="credibility"><small>Mark claims you have not verified as "(self-reported)".</small></label>
-          <label class="f f--wide"><span>Open questions</span><input type="text" name="openQuestions"></label>
+          <label class="f f--wide"><span>Strengths <i>(optional)</i></span><input type="text" name="strengths"></label>
+          <label class="f f--wide"><span>Credibility outside Canton <i>(optional)</i></span><input type="text" name="credibility"><small>Mark claims that aren't independently verified as "self-reported".</small></label>
           <label class="f f--wide"><span>Source links</span><textarea name="sources" placeholder="One https:// link per line"></textarea></label>
         </div>
       </fieldset>
@@ -247,9 +247,11 @@
 window.SI_CONFIG = {
   repo: "canton-network-devs/CF-SI-Dashboard",
   branch: "main",
-  programUrl: ""
+  // Where "Request an introduction" goes.
+  contactEmail: "partners@canton.foundation"
 };
 </script>
 <script src="app.js"></script>
+<script src="hero-c.js" defer></script>
 </body>
 </html>
