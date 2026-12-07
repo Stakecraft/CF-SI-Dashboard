@@ -168,7 +168,6 @@ button { cursor: pointer; font-family: inherit; color: inherit; background: none
 .card-why { font-size: 14.5px; line-height: 1.55; color: var(--text); border-left: 2px solid var(--yellow); padding: 2px 0 2px 12px; }
 .card-why b { color: var(--yellow); font-weight: 600; }
 .card-desc { font-size: 15px; line-height: 1.6; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-/* Client categories sit at the top of the card as small mono labels. */
 .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: -2px; }
 .tag { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--body);
   padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line-2); background: rgba(213, 165, 227, .05); }
@@ -181,8 +180,6 @@ button { cursor: pointer; font-family: inherit; color: inherit; background: none
 .card-foot .go { font-size: 14px; font-weight: 500; color: var(--yellow); transition: transform .25s; }
 .card:hover .card-foot .go { transform: translateX(4px); }
 .card-foot .meta { margin-left: auto; font-size: 13px; color: var(--dim); }
-
-/* Proof-of-work line: nodes joined by a line, like the network motif */
 .rail { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 2px; }
 .card .rail { margin-top: 10px; }
 .rail::before, .rail::after { content: ""; position: absolute; top: 7px; left: 6px; border-radius: 2px; }
@@ -194,11 +191,8 @@ button { cursor: pointer; font-family: inherit; color: inherit; background: none
 .st em { font-style: normal; font-size: 13px; color: var(--dim); }
 .st.on em { color: var(--body); }
 .st em b { color: var(--text); font-weight: 600; margin-right: 4px; font-variant-numeric: tabular-nums; }
-
 .empty { grid-column: 1 / -1; text-align: center; padding: 64px 16px; color: var(--muted); font-size: 16px; border: 1px dashed var(--line-3); border-radius: var(--r); }
 .empty .btn { margin-top: 16px; }
-
-/* Closing */
 .closing { padding: 0 0 120px; }
 .closing-box { position: relative; overflow: hidden; text-align: center; padding: 88px 32px; border-radius: 28px; border: 1px solid var(--line-2);
   background: radial-gradient(70% 90% at 50% 120%, rgba(135, 92, 255, .45), transparent 70%), radial-gradient(40% 60% at 85% 0%, rgba(213, 165, 227, .14), transparent 70%), linear-gradient(180deg, rgba(20, 16, 30, .7), rgba(10, 8, 16, .8)); }
@@ -206,8 +200,6 @@ button { cursor: pointer; font-family: inherit; color: inherit; background: none
 .closing-box .display { font-size: clamp(36px, 4.8vw, 60px); }
 .closing p.s { margin-top: 20px; font-size: 18px; color: var(--body); }
 .closing .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
-
-/* Footer */
 footer { border-top: 1px solid var(--line); padding: 64px 0 calc(40px + env(safe-area-inset-bottom, 0px)); background: rgba(7, 6, 11, .5); }
 .foot { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; }
 .foot .brand img { height: 30px; }
@@ -219,8 +211,6 @@ footer { border-top: 1px solid var(--line); padding: 64px 0 calc(40px + env(safe
 .foot ul a:hover, .foot ul button:hover { color: var(--yellow); }
 .legal { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--dim); }
 @media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div:first-child { grid-column: 1 / -1; } }
-
-/* Profile drawer */
 .scrim { position: fixed; inset: 0; z-index: 190; background: rgba(7, 6, 11, .7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 200; width: min(640px, 100%); display: flex; flex-direction: column; border-left: 1px solid var(--line-2);
   background: radial-gradient(90% 40% at 100% 0%, rgba(135, 92, 255, .22), transparent 70%), var(--bg-2); }
@@ -257,8 +247,6 @@ footer { border-top: 1px solid var(--line); padding: 64px 0 calc(40px + env(safe
 .sources { list-style: none; display: grid; gap: 8px; }
 .sources a { font-size: 14.5px; overflow-wrap: anywhere; }
 .p-actions { display: flex; flex-wrap: wrap; gap: 12px; padding: 16px 28px; border-top: 1px solid var(--line); flex-shrink: 0; background: rgba(7, 6, 11, .6); }
-
-/* Dialogs */
 dialog { color: var(--text); background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 20px; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); padding: 0; margin: auto; }
 dialog::backdrop { background: rgba(7, 6, 11, .7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .dlg-head { position: sticky; top: 0; z-index: 2; background: var(--bg-2); display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 28px 18px; border-bottom: 1px solid var(--line); }
