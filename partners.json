@@ -297,24 +297,63 @@
   {
     "name": "IntellectEU",
     "kind": "SI",
-    "typeDetail": "System integrator",
+    "typeDetail": "System integrator and validator operator (CatalyX by IntellectEU)",
     "region": "Europe",
     "regionDetail": "Europe / Global",
     "segments": [
       "Institutional",
       "Infrastructure & nodes"
     ],
-    "segmentBasis": "Catalyst suite for institutional payments and digital assets; approved NaaS provider",
+    "segmentBasis": "Validator infrastructure and Daml development for financial institutions; approved NaaS validator provider",
     "damlCertified": false,
-    "roles": "Super Validator; Premier Foundation member; Head of Product on the Canton Foundation board; approved NaaS validator provider; Dev Fund grantee",
-    "strengths": "Institutional payments and integration layer; Canton-native product suite",
-    "credibility": "Established financial-services SI",
-    "demos": [],
+    "roles": "Infrastructure provider; approved Node-as-a-Service (NaaS) validator provider; Super Validator operations and weight hosting; Daml application development; founding member of the Canton Foundation; Head of Product on the Canton Foundation board",
+    "strengths": "Validator and Super Validator operations; Daml application development; wallet, custody and back-office integration",
+    "credibility": "Founded in 2006, working with financial institutions for more than 20 years; member of the Linux Foundation Decentralized Trust; accredited value-added services enabler under the Swift Partner Programme; ISO 27001 certified; completed a SOC 2 Type 1 examination; working with Daml since 2016",
+    "demos": [
+      "CatalyX Blockchain Manager",
+      "CatalyX Marketplace"
+    ],
     "sources": [
       "https://canton.foundation/about-the-foundation/",
-      "https://canton.foundation/validators/"
+      "https://canton.foundation/validators/",
+      "https://www.catalyx.solutions/canton-network",
+      "https://www.catalyx.solutions/use-cases",
+      "https://www.globenewswire.com/news-release/2026/12/08/3417238/0/en/intellecteu-launches-catalyx-marketplace-for-digital-asset-applications-and-services.html",
+      "https://www.intellecteu.com/",
+      "https://github.com/canton-foundation/canton-dev-fund/pull/777"
     ],
-    "projects": []
+    "projects": [
+      {
+        "name": "Super Validator operations",
+        "stage": "Live / Mainnet",
+        "timeline": "",
+        "description": "Operates the Canton Foundation's Super Validator node and hosts Super Validator weights for other organizations"
+      },
+      {
+        "name": "Validator nodes",
+        "stage": "Live / Mainnet",
+        "timeline": "",
+        "description": "100+ validators in production on CatalyX Blockchain Manager, for stablecoin issuers, trading venues and transfer agents"
+      },
+      {
+        "name": "Daml applications",
+        "stage": "Live / Mainnet",
+        "timeline": "",
+        "description": "Smart contract development for client applications live on MainNet"
+      },
+      {
+        "name": "CatalyX Marketplace",
+        "stage": "Live / Mainnet",
+        "timeline": "Launched Dec 2026",
+        "description": "Applications and services that institutions deploy to their Canton nodes from CatalyX Blockchain Manager"
+      },
+      {
+        "name": "On-ledger Super Validator weights",
+        "stage": "Building",
+        "timeline": "MainNet planned mid-2027",
+        "description": "Open-source Splice contribution that moves Super Validator weight management on-ledger, funded by the Canton Dev Fund"
+      }
+    ]
   },
   {
     "name": "Launchnodes Labs",
