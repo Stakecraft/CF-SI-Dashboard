@@ -1,4 +1,43 @@
 [
+{
+    "name": "StakeCraft",
+    "kind": "Dev studio",
+    "typeDetail": "Blockchain infrastructure provider and Canton Node-as-a-Service operator; open-source tooling for validator key security",
+    "region": "Global",
+    "regionDetail": "Accepting clients worldwide, infrastructure hosted in the EU",
+    "segments": [
+      "Infrastructure & nodes"
+    ],
+    "segmentBasis": "Operates its own Canton MainNet, TestNet and DevNet validators and builds open-source validator key-management tooling (Rütli)",
+    "damlCertified": false,
+    "roles": "Approved Canton Node-as-a-Service provider, running our own validator nodes on MainNet, TestNet and DevNet and onboarding clients worldwide. Author of Rütli, an open-source threshold KMS for Canton validator keys (FROST-Ed25519), with a quantum-resistant signing path on the roadmap under the Canton Development Fund proposal.",
+    "strengths": "Production validator and RPC operations since 2023 on our own bare-metal fleet across several European data centers. Information security management system audited against ISO/IEC 27001:2022 (certification audit passed). Deep DevOps and key-management expertise. In-house development of open-source infrastructure tooling.",
+    "credibility": "Passed the ISO/IEC 27001:2022 certification audit in December 2026. Operates validators, RPC nodes, snapshot services and indexers on 10+ networks, including Solana, Polygon, NEAR, Monad and Band. Runs public snapshot distribution for Polygon.",
+    "demos": [],
+    "sources": [
+      "https://stakecraft.com",
+      "https://github.com/Stakecraft/rutli",
+      "https://all4nodes.io",
+      "https://github.com/canton-foundation/canton-dev-fund/pull/1067",
+      "https://services.stakecraft.com",
+      "https://canton.foundation/validators/"
+    ],
+    "projects": [
+      {
+        "name": "Canton Validator NaaS",
+        "stage": "Live / Mainnet",
+        "timeline": "",
+        "description": "StakeCraft operates its own Canton MainNet validator on Kubernetes, with automated encrypted backups and 24/7 monitoring. The same platform is open to clients as a managed Node-as-a-Service."
+      },
+      {
+        "name": "Rütli: threshold KMS for Canton validators",
+        "stage": "Building",
+        "timeline": "DevNet since Oct 2026",
+        "description": "Open-source (Apache-2.0) threshold key management for Canton and Splice node authority keys. Rütli generates the node's namespace and signing keys as t-of-n FROST-Ed25519 shares, so no single machine holds them whole. It plugs into an unmodified Canton node as a KMS driver. A Splice DevNet validator has been running on it since October 2026. Proposed to the Canton Development Fund under RFP 26 (Key Management and Signing Controls), with a roadmap toward quantum-resistant signing. Source: https://github.com/Stakecraft/rutli"
+      }
+    ]
+  },
+
   {
     "name": "5North",
     "kind": "Dev studio",
